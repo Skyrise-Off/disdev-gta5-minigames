@@ -4,17 +4,31 @@
 
 -- Runs one minigame at a time. Every game registers itself with MG.register(name, def):
 --   def.minBuild  oldest game build where it exists (GetGameBuildNumber)
+--   def.cancelHint  control shown by the cancel key hint (hints = 'cancel') when the caller gave no cancelKey
 --   def.play(opts, session) -> result  waits until the game is over; session.cancelled = true asks it to stop
 --   def.cleanup()  optional, frees everything (also called when the resource stops)
+-- A game reads its quit keys plus opts.cancelKey with Util.quit(session, keys), calls MG.start(session) on the
+-- player's first input that plays, and Util.cancelHelp(session) after drawing its screen.
 -- Results: 'success', 'failed', 'timeout', 'cancelled', 'unavailable' (movie or build missing), 'busy', 'error'.
 
 MG = MG or {}
 MG.games = {}
 
-local current = nil ---@type { name: string, cancelled: boolean }?
+---@class MGSession
+---@field name string
+---@field cancelled boolean the minigame must stop (result 'cancelled')
+---@field started boolean the player made his first input that plays
+---@field cancelKeys integer[] controls given by the caller that also cancel
+---@field cancelHint integer control shown by the cancel key hint
+---@field cancelText string text of the cancel key hint
+---@field onStart function|table|nil
+---@field help integer? INSTRUCTIONAL_BUTTONS movie of the cancel key hint (hints = 'cancel')
+---@field helpKeyboard boolean? input device the hint was drawn for
+
+local current = nil ---@type MGSession?
 
 ---@param name string
----@param def { minBuild: integer, play: fun(opts: table, session: table): string, cleanup: fun()? }
+---@param def { minBuild: integer, cancelHint: integer?, play: fun(opts: table, session: table): string, cleanup: fun()? }
 function MG.register(name, def)
     MG.games[name] = def
 end
@@ -37,6 +51,9 @@ local function settings(name, opts)
         end
     end
     out.difficulty = level
+    local shared = MG.Options.read(opts)
+    out.cancelKey = nil
+    out.hints, out.cancelKeys, out.onStart = shared.hints, shared.cancelKeys, shared.onStart
     local texts = {}
     for k, v in pairs(MG.Config.texts) do
         texts[k] = v
@@ -62,37 +79,75 @@ function MG.cancel()
     end
 end
 
+---The player made his first input that plays. Called by the minigame; runs opts.onStart once, in its own thread so
+---a slow or failing callback never stops the minigame.
+---@param session MGSession
+function MG.start(session)
+    if session.started then
+        return
+    end
+    session.started = true
+    local cb = session.onStart
+    if not cb then
+        return
+    end
+    CreateThread(function()
+        local ok, err = pcall(cb, session.name)
+        if not ok then
+            print(('^3[disdev-gta5-minigames] onStart of %s failed: %s^7'):format(session.name, tostring(err)))
+        end
+    end)
+end
+
 ---Plays a minigame and waits for its end.
 ---@param name string
 ---@param opts table?
 ---@return boolean success
 ---@return string result
+---@return boolean started the player made his first input that plays (false = closed before starting)
 function MG.play(name, opts)
     local def = MG.games[name]
     if not def then
-        return false, 'unavailable'
+        return false, 'unavailable', false
     end
     if current then
-        return false, 'busy'
+        return false, 'busy', false
     end
     if def.minBuild and not MG.Util.hasBuild(def.minBuild) then
-        return false, 'unavailable'
+        return false, 'unavailable', false
     end
-    local session = { name = name, cancelled = false }
+    local set = settings(name, opts)
+    ---@type MGSession
+    local session = {
+        name = name,
+        cancelled = false,
+        started = false,
+        cancelKeys = set.cancelKeys,
+        cancelHint = set.cancelKeys[1] or def.cancelHint or MG.Util.ESCAPE,
+        onStart = set.onStart,
+        cancelText = set.texts.hintCancel,
+    }
     current = session
-    local ok, result = pcall(def.play, settings(name, opts), session)
+    if set.hints == 'cancel' then
+        session.help = MG.Util.loadMovie(MG.Util.HELP)
+    end
+    local ok, result = pcall(def.play, set, session)
     if def.cleanup then
         pcall(def.cleanup)
+    end
+    if session.help then
+        SetScaleformMovieAsNoLongerNeeded(session.help)
+        session.help = nil
     end
     current = nil
     if not ok then
         print(('^1[disdev-gta5-minigames] %s failed: %s^7'):format(name, tostring(result)))
-        return false, 'error'
+        return false, 'error', session.started
     end
     if session.cancelled and result ~= 'success' then
         result = 'cancelled'
     end
-    return result == 'success', result
+    return result == 'success', result, session.started
 end
 
 AddEventHandler('onResourceStop', function(resource)

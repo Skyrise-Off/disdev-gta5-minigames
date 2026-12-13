@@ -2,14 +2,16 @@
 -- By DisDev - Discord: https://discord.gg/DrSNm7w7tP - https://github.com/Skyrise-Off/disdev-gta5-minigames
 -- MIT License - see LICENSE. Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.
 
--- Tests of the game rules (shared/rules/*.lua), which use no native. Run from the repository root with Lua 5.4:
+-- Tests of the game rules (shared/rules/*.lua) and of the shared options (shared/options.lua), which use no native.
+-- Run from the repository root with Lua 5.4:
 --   lua tests/run.lua
 
 local root = (arg and arg[0] or ''):match('^(.*)[/\\]tests[/\\]') or '.'
 for _, file in ipairs({ 'drill', 'safe', 'pulse' }) do
     dofile(root .. '/disdev-gta5-minigames/shared/rules/' .. file .. '.lua')
 end
-local Drill, Safe, Pulse = MG.Rules.Drill, MG.Rules.Safe, MG.Rules.Pulse
+dofile(root .. '/disdev-gta5-minigames/shared/options.lua')
+local Drill, Safe, Pulse, Options = MG.Rules.Drill, MG.Rules.Safe, MG.Rules.Pulse, MG.Options
 
 local passed, failed = 0, 0
 local function test(name, fn)
@@ -186,6 +188,41 @@ test('pulse: a miss unlocks the block before, presses within 300 ms are ignored'
     check(Pulse.press(s) == 'bad' and s.current == 1 and not s.blocks[1].locked)
     Pulse.step(s, 0.1)
     check(Pulse.press(s) == 'early')
+end)
+
+-- Options -------------------------------------------------------------------------------------------------------
+test('options: defaults keep the behaviour of 2.0 (own hints, no extra cancel key, no callback)', function()
+    for _, opts in ipairs({ {}, false, 'x' }) do
+        local o = Options.read(opts)
+        check(o.hints == true and #o.cancelKeys == 0 and o.onStart == nil)
+    end
+    check(Options.read(nil).hints == true)
+end)
+
+test('options: hints accepts false and cancel, anything else means the own hints', function()
+    check(Options.hints(false) == false)
+    check(Options.hints('cancel') == 'cancel')
+    check(Options.hints(true) == true and Options.hints(nil) == true)
+    check(Options.hints('none') == true and Options.hints(0) == true)
+end)
+
+test('options: cancelKey takes a control or a list, drops invalid values', function()
+    local one = Options.cancelKeys(73)
+    check(#one == 1 and one[1] == 73 and math.type(one[1]) == 'integer')
+    local float = Options.cancelKeys(73.0)
+    check(#float == 1 and math.type(float[1]) == 'integer')
+    local list = Options.cancelKeys({ 73, '177', -1, 2.5, 999, 'X', true })
+    check(#list == 2 and list[1] == 73 and list[2] == 177, 'got ' .. #list)
+    check(#Options.cancelKeys(nil) == 0 and #Options.cancelKeys('X') == 0)
+end)
+
+test('options: onStart takes a function or a callable reference only', function()
+    local fn = function() end
+    check(Options.callback(fn) == fn)
+    local ref = setmetatable({}, { __call = fn })
+    check(Options.callback(ref) == ref)
+    check(Options.callback({}) == nil and Options.callback('fn') == nil and Options.callback(1) == nil)
+    check(Options.read({ onStart = fn, cancelKey = 73, hints = 'cancel' }).onStart == fn)
 end)
 
 print(('%d passed, %d failed'):format(passed, failed))

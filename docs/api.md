@@ -8,11 +8,11 @@ Two ways to call each one:
 
 ```lua
 -- 1. Wait for the end (call it from a thread: a command, an event handler, CreateThread...)
-local success, result = exports['disdev-gta5-minigames']:BruteForce({ difficulty = 'hard' })
+local success, result, started = exports['disdev-gta5-minigames']:BruteForce({ difficulty = 'hard' })
 
 -- 2. Callback: returns at once, calls you back at the end
-exports['disdev-gta5-minigames']:Drilling({ style = 'fleeca' }, function(success, result)
-    print(success, result)
+exports['disdev-gta5-minigames']:Drilling({ style = 'fleeca' }, function(success, result, started)
+    print(success, result, started)
 end)
 ```
 
@@ -27,7 +27,7 @@ end)
 
 ### Results
 
-`success` is `true` only for `'success'`. `result` is one of:
+`success` is `true` only for `'success'`. `started` (since 2.1.0) is explained [below](#started-or-closed-before-starting). `result` is one of:
 
 | Result | Meaning |
 |---|---|
@@ -39,6 +39,36 @@ end)
 | `'busy'` | Another minigame is already on screen |
 | `'error'` | Unexpected error (printed in the F8 console) |
 
+### Started or closed before starting
+
+Every export also gives a third value, `started` (since 2.1.0): `true` once the player made his first input that plays, `false` when the minigame ended before that (closed at once, `busy`, `unavailable`). Use it to tell « closed before starting » (give the item back, no cooldown) from « failed after starting ».
+
+```lua
+local success, result, started = exports['disdev-gta5-minigames']:Drilling({
+    hints = 'cancel', -- only the cancel key hint
+    cancelKey = 73, -- X also cancels
+    onStart = function(name)
+        TriggerServerEvent('myheist:drillStarted') -- the server notes the time, the attempt counts from here
+    end,
+})
+if not started then
+    return -- the player closed it before playing
+end
+```
+
+With a callback, `started` is its third argument: `function(success, result, started) end`.
+
+What counts as the first input:
+
+| Minigame | First input |
+|---|---|
+| BruteForce, HackConnect | Opening the program on the desktop |
+| DataCrack | The first lock press |
+| Drilling | The first spin or push of the drill |
+| SafeCrack | The first turn of the dial |
+
+`onStart(name)` is called once at that moment, in its own thread: it may wait or call the server without slowing the minigame, and an error in it is printed in the F8 console without stopping the game.
+
 ### Common options
 
 | Option | Meaning |
@@ -46,6 +76,9 @@ end)
 | `difficulty` | `'easy'`, `'normal'` (default) or `'hard'`: a preset, see each page |
 | any preset value | Overrides the preset: `{ difficulty = 'hard', lives = 4 }` |
 | `texts` | Overrides texts shown on screen: `{ texts = { granted = 'ACCÈS AUTORISÉ' } }` (keys in `client/core/config.lua`) |
+| `hints` | `true` (default): the minigame's own key hints (only Drilling has some). `'cancel'`: only the cancel key hint, bottom right, on every minigame. `false`: no key hint at all |
+| `cancelKey` | A control index, or a list of them, that also cancels (result `'cancelled'`), for example `73` (X). The minigame's own quit keys keep working. Default: none. The cancel key hint shows the first one |
+| `onStart` | `function(name)` called once on the player's first input that plays, see [Started or closed before starting](#started-or-closed-before-starting) |
 
 ## Other exports
 
@@ -57,7 +90,7 @@ end)
 
 ## Security: never trust the result
 
-The minigame runs on the player's computer; a cheater can make any export return `true`. Use the result for the gameplay, and let **your server** decide the reward: check the distance, the item, the time since the attempt started (each minigame has a minimum human duration) and rate-limit attempts.
+The minigame runs on the player's computer; a cheater can make any export return `true` (and `started` or `onStart` say anything). Use the result for the gameplay, and let **your server** decide the reward: check the distance, the item, the time since the attempt started (each minigame has a minimum human duration) and rate-limit attempts.
 
 ```lua
 -- client

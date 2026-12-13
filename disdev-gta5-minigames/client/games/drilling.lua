@@ -7,13 +7,14 @@
 -- Too hot = the bit jams. Rules: shared/rules/drill.lua.
 -- Styles: 'fleeca' (DRILLING movie, safety deposit boxes of The Fleeca Job), 'vault' (VAULT_DRILL, casino vault door)
 -- and 'laser' (VAULT_LASER, casino vault door).
--- Options: style, seconds, jams, pins, animation (default true: the player holds the drill), texts.
+-- Options: style, seconds, jams, pins, animation (default true: the player holds the drill), texts,
+-- plus the common options hints, cancelKey and onStart (docs/api.md).
 
 local Util, Rules = MG.Util, MG.Rules.Drill
 
-local HELP = 'INSTRUCTIONAL_BUTTONS'
 local PUSH, TRIGGER, QUIT = 31, 24, 73 -- move up/down (W/S, left stick), attack (left click, right trigger), X
 local QUIT_ALT = 202 -- Escape
+local QUITS = { QUIT, QUIT_ALT }
 local LOOK_X, LOOK_Y = 1, 2
 local KEY_FORWARD, KEY_BACK = 32, 33 -- what the hints show on a keyboard
 local DEAD_ZONE = 0.1
@@ -239,24 +240,25 @@ local function pushed()
 end
 
 ---@param help integer?
+---@param session MGSession
 ---@param texts table
 ---@param keyboard boolean
-local function hints(help, texts, keyboard)
+local function hints(help, session, texts, keyboard)
     if not help then
         return
     end
     Util.hints(help, {
-        { QUIT, texts.hintCancel },
+        { session.cancelHint, texts.hintCancel },
         { TRIGGER, texts.hintSpeed },
         { keyboard and { KEY_FORWARD, KEY_BACK } or PUSH, texts.hintPush },
     })
 end
 
 ---@param movie integer
----@param help integer?
+---@param help integer? the full key hints (hints = true)
 ---@param t DrillTools
 ---@param opts table
----@param session table
+---@param session MGSession
 ---@return string result
 local function drill(movie, help, t, opts, session)
     local st = t.style
@@ -267,21 +269,26 @@ local function drill(movie, help, t, opts, session)
     local keyboard = nil
     while not session.cancelled do
         Util.frame({ LOOK_X, LOOK_Y })
-        if Util.anyPressed({ QUIT, QUIT_ALT }) then
+        if Util.quit(session, QUITS) then
             return 'cancelled'
         end
         if help and IsUsingKeyboard(Util.PLAYER) ~= keyboard then
             keyboard = IsUsingKeyboard(Util.PLAYER)
-            hints(help, opts.texts, keyboard)
+            hints(help, session, opts.texts, keyboard)
         end
         local dt = math.min(FRAME_MAX_S, GetFrameTime())
-        local event = Rules.step(s, dt, pushed(), IsDisabledControlPressed(Util.PLAYER, TRIGGER))
+        local push, spin = pushed(), IsDisabledControlPressed(Util.PLAYER, TRIGGER)
+        if spin or push ~= 0.0 then
+            MG.start(session)
+        end
+        local event = Rules.step(s, dt, push, spin)
         show(movie, st, s)
         follow(t, s)
         DrawScaleformMovieFullscreen(movie, 255, 255, 255, 255, 0)
         if help then
             DrawScaleformMovieFullscreen(help, 255, 255, 255, 255, 0)
         end
+        Util.cancelHelp(session)
         if event == 'won' then
             oneShot(t, st.pinSound)
             return 'success'
@@ -305,6 +312,7 @@ end
 
 MG.register('drilling', {
     minBuild = 0,
+    cancelHint = QUIT,
     play = function(opts, session)
         local st = STYLES[opts.style] or STYLES.fleeca
         if not Util.hasBuild(st.minBuild) then
@@ -314,7 +322,7 @@ MG.register('drilling', {
         if not movie then
             return 'unavailable'
         end
-        local help = Util.loadMovie(HELP)
+        local help = opts.hints == true and Util.loadMovie(Util.HELP) or nil -- 'cancel' and false: see session.lua
         tools = { style = st, animated = opts.animation ~= false }
         local ok, result = pcall(function()
             equip(tools)

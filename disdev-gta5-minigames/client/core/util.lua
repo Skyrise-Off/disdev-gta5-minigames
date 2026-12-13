@@ -13,6 +13,8 @@ MG.Util = Util
 local PLAYER, FRONTEND = 0, 2 -- control groups
 local PUSH_TO_TALK = 249
 Util.PLAYER, Util.FRONTEND = PLAYER, FRONTEND
+Util.HELP = 'INSTRUCTIONAL_BUTTONS' -- the game's key hints movie (bottom right)
+Util.ESCAPE = 202 -- frontend cancel (Escape)
 
 ---Calls a method of a scaleform movie. Integers, decimals, booleans and texts are sent with their own type.
 ---@param handle integer
@@ -181,6 +183,29 @@ function Util.anyPressed(controls)
         end
     end
     return false
+end
+
+---The player quits: one of the minigame's own quit keys, or a cancel key given by the caller (opts.cancelKey).
+---@param session MGSession
+---@param controls integer[] the minigame's own quit keys
+---@return boolean
+function Util.quit(session, controls)
+    return Util.anyPressed(controls) or Util.anyPressed(session.cancelKeys)
+end
+
+---Draws the cancel key hint when the caller asked for it (hints = 'cancel'). Call it after drawing the screen.
+---@param session MGSession
+function Util.cancelHelp(session)
+    local help = session.help
+    if not help then
+        return
+    end
+    local keyboard = IsUsingKeyboard(PLAYER)
+    if keyboard ~= session.helpKeyboard then
+        session.helpKeyboard = keyboard
+        Util.hints(help, { { session.cancelHint, session.cancelText } })
+    end
+    DrawScaleformMovieFullscreen(help, 255, 255, 255, 255, 0)
 end
 
 ---Fills the INSTRUCTIONAL_BUTTONS movie (bottom right key hints).

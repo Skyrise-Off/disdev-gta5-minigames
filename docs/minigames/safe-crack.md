@@ -18,7 +18,10 @@ local success, result = exports['disdev-gta5-minigames']:SafeCrack({ difficulty 
 | `holdMs` | 500 | Time to stay on the number before the pin drops |
 | `seconds` | none | Optional time limit |
 | `animation` | `true` | Plays the safe-cracking clips on the player |
-| `texts` | English | `locks` (`'Locks: %d / %d'`) |
+| `texts` | English | `locks` (`'Locks: %d / %d'`), `hintCancel` |
+| `hints` | `true` | This screen shows no key hint (the lock counter stays); `'cancel'` adds the cancel key bottom right (X, or your `cancelKey`); `false` = none |
+| `cancelKey` | none | Extra control (or list) that quits, result `cancelled`. Escape, Backspace and X keep working |
+| `onStart` | none | Called once on the first turn of the dial (see [API: started](../api.md#started-or-closed-before-starting)) |
 
 | Preset | tolerance | holdMs | seconds |
 |---|:-:|:-:|:-:|

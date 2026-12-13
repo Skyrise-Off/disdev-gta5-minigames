@@ -5,7 +5,8 @@
 -- BruteForce (docs/minigames/bruteforce.md): the password cracker of the game's hacking computer. The player opens
 -- BruteForce.exe on the desktop; one letter of the password scrolls in each of the 8 columns and he clicks it while it
 -- is in the window. A wrong letter costs a life.
--- Options: lives, seconds, speed (0-255, every column) or speeds (8 values), word (8 letters), texts.
+-- Options: lives, seconds, speed (0-255, every column) or speeds (8 values), word (8 letters), texts,
+-- plus the common options hints, cancelKey and onStart (docs/api.md).
 
 local Util, Pc = MG.Util, MG.HackingPc
 
@@ -66,7 +67,8 @@ local function crack(handle, opts, session)
     while not session.cancelled do
         Util.frame()
         Pc.draw(handle)
-        if Util.anyPressed(Pc.QUIT) then
+        Util.cancelHelp(session)
+        if Util.quit(session, Pc.QUIT) then
             Util.stopSound(countdown)
             return 'cancelled'
         end
@@ -106,6 +108,7 @@ end
 
 MG.register('bruteforce', {
     minBuild = 0,
+    cancelHint = Util.ESCAPE,
     play = function(opts, session)
         local handle = Pc.open()
         if not handle then

@@ -16,7 +16,10 @@ local success, result = exports['disdev-gta5-minigames']:HackConnect({ difficult
 | `lives` | 5 | Wrong picks allowed |
 | `seconds` | 60 | Countdown |
 | `speed` | 50 | Scroll speed (`SET_SPEED`) |
-| `texts` | English | Desktop texts, `ipFound`, `ipLost` |
+| `texts` | English | Desktop texts, `ipFound`, `ipLost`, `hintCancel` |
+| `hints` | `true` | This screen shows no key hint; `'cancel'` adds the cancel key bottom right (Escape, or your `cancelKey`); `false` = none |
+| `cancelKey` | none | Extra control (or list) that quits, result `cancelled`: `73` = X. Escape and Backspace keep working |
+| `onStart` | none | Called once when the player opens HackConnect.exe on the desktop (see [API: started](../api.md#started-or-closed-before-starting)) |
 
 Presets: same as the [BruteForce](bruteforce.md) (easy 7 / 90 / 40, normal 5 / 60 / 50, hard 3 / 45 / 77). The Bureau Raid passes the same speed to `SET_SPEED` for this program as to the BruteForce columns.
 

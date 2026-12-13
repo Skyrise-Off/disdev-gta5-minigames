@@ -12,8 +12,9 @@ end
 
 RegisterCommand('minigame', function(_, args)
     local name = args[1] or 'bruteforce'
-    local success, result = MG.play(name, { difficulty = args[2], style = args[3] })
-    print(('[disdev-gta5-minigames] %s: %s (%s)'):format(name, success and 'success' or 'fail', result))
+    local success, result, started = MG.play(name, { difficulty = args[2], style = args[3] })
+    local outcome = success and 'success' or 'fail'
+    print(('[disdev-gta5-minigames] %s: %s (%s, started: %s)'):format(name, outcome, result, started))
     BeginTextCommandThefeedPost('STRING')
     AddTextComponentSubstringPlayerName(('%s: %s'):format(name, result))
     EndTextCommandThefeedPostTicker(false, false)

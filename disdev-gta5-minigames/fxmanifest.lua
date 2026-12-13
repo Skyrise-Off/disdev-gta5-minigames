@@ -9,11 +9,12 @@ lua54 'yes'
 name 'disdev-gta5-minigames'
 author 'DisDev'
 description 'The minigames of GTA V, ready to use in any FiveM script (standalone)'
-version '2.0.0'
+version '2.1.0'
 repository 'https://github.com/Skyrise-Off/disdev-gta5-minigames'
 
 client_scripts {
     'shared/rules/*.lua', -- pure game rules, no native (also run by tests/run.lua)
+    'shared/options.lua', -- shared options of every minigame, no native (also run by tests/run.lua)
     'client/core/config.lua',
     'client/core/util.lua',
     'client/core/session.lua',

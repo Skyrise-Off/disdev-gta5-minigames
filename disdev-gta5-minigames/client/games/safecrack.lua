@@ -6,7 +6,8 @@
 -- the player's safe-cracking animations. Turn the dial with A / D (left stick); the dial shakes and the tumbler sound
 -- rises as the number gets close; stay on it to drop the pin. After each pin, turn the other way. Rules:
 -- shared/rules/safe.lua.
--- Options: locks (1-3), tolerance (degrees), holdMs, seconds (optional time limit), animation (default true), texts.
+-- Options: locks (1-3), tolerance (degrees), holdMs, seconds (optional time limit), animation (default true), texts,
+-- plus the common options hints, cancelKey and onStart (docs/api.md).
 
 local Util, Rules = MG.Util, MG.Rules.Safe
 
@@ -16,6 +17,7 @@ local SOUNDS = 'SAFE_CRACK_SOUNDSET'
 local BANK = 'SAFE_CRACK'
 local TURN_AXIS = 30 -- move left / right (A / D, left stick)
 local QUIT = { 202, 194, 73 } -- Escape, Backspace, X
+local CANCEL_HINT = 73 -- X, the key shown by the cancel hint (hints = 'cancel')
 local REPEAT_MS = 70 -- a held key turns one number every 70 ms, as in the game
 local AXIS_DEAD = 0.2
 local BG = { x = 0.5, y = 0.5, w = 0.298, h = 0.495 } -- the game's sizes
@@ -92,7 +94,7 @@ local function crack(opts, session)
         local now = GetGameTimer()
         local dt = now - last
         last = now
-        if Util.anyPressed(QUIT) then
+        if Util.quit(session, QUIT) then
             return 'cancelled'
         end
         if endsAt and now >= endsAt then
@@ -103,6 +105,7 @@ local function crack(opts, session)
         if math.abs(axis) > AXIS_DEAD then
             if now >= nextTurn then
                 nextTurn = now + REPEAT_MS
+                MG.start(session)
                 turn(s, axis < 0 and 1 or -1)
             end
             idleAt = now + 600
@@ -127,12 +130,14 @@ local function crack(opts, session)
             end
         end
         draw(s, jitter, opts.texts)
+        Util.cancelHelp(session)
     end
     return 'cancelled'
 end
 
 MG.register('safecrack', {
     minBuild = 0,
+    cancelHint = CANCEL_HINT,
     play = function(opts, session)
         if not Util.loadTextures(DICT_TEX) then
             return 'unavailable'

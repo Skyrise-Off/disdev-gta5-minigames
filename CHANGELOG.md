@@ -6,6 +6,16 @@ a new minigame or option makes a minor release (1.1.0…), a fix a patch release
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-13
+
+### Added
+
+- `hints` option on every minigame: `true` (default, unchanged) shows the minigame's own key hints, `'cancel'` shows only the cancel key hint bottom right, `false` shows no key hint at all (Drilling's Cancel / Speed / Push included).
+- `cancelKey` option on every minigame: a control index, or a list of them, that also cancels (for example `73`, X). The minigame's own quit keys keep working; by default nothing changes.
+- `onStart` option on every minigame: a function called once on the player's first input that plays (opening the program, first lock press, first spin or push, first turn of the dial).
+- Third return value `started` (also the third argument of the callback): `true` when the player started playing, `false` when the minigame was closed before. The first two values are unchanged.
+- Tests of the shared options (`lua tests/run.lua`).
+
 ## [2.0.0] - 2026-12-13
 
 ### Changed

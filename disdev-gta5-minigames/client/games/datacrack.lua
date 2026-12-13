@@ -5,7 +5,8 @@
 -- Data crack (docs/minigames/data-crack.md): the « hackingNG » download hack of the story mission The Bureau Raid,
 -- drawn over the hacking computer. 8 blocks go up and down; lock each one while it crosses the window. The rules
 -- (shared/rules/pulse.lua) use the game's own positions, speeds, window and sounds.
--- Options: speed (0.55 = the game), seconds (optional time limit), misses (optional miss limit), texts.
+-- Options: speed (0.55 = the game), seconds (optional time limit), misses (optional miss limit), texts,
+-- plus the common options hints, cancelKey and onStart (docs/api.md).
 
 local Util, Pc, Pulse = MG.Util, MG.HackingPc, MG.Rules.Pulse
 
@@ -73,7 +74,7 @@ local function crack(handle, opts, session)
     while not session.cancelled do
         Util.frame()
         Pc.draw(handle)
-        if Util.anyPressed(Pc.QUIT) then
+        if Util.quit(session, Pc.QUIT) then
             return 'cancelled'
         end
         if endsAt and GetGameTimer() >= endsAt then
@@ -91,7 +92,8 @@ local function crack(handle, opts, session)
             Util.sound('Pin_Centred', SOUNDS)
         end
         wasIn = inside
-        if Util.anyPressed({ 201, 237, 24 }) then
+        if Util.anyPressed(Pc.SELECT) then
+            MG.start(session)
             local event = Pulse.press(s)
             if event == 'done' then
                 stopMoving()
@@ -115,12 +117,14 @@ local function crack(handle, opts, session)
             end
         end
         draw(s, GetGameTimer() < flashUntil)
+        Util.cancelHelp(session)
     end
     return 'cancelled'
 end
 
 MG.register('datacrack', {
     minBuild = 0,
+    cancelHint = Util.ESCAPE,
     play = function(opts, session)
         local handle = Pc.open()
         if not handle or not Util.loadTextures(DICT) then

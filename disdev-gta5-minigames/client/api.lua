@@ -6,20 +6,22 @@
 --   local success, result = exports['disdev-gta5-minigames']:BruteForce(opts)        -- waits for the end (call it from a thread)
 --   exports['disdev-gta5-minigames']:BruteForce(opts, function(success, result) end) -- returns at once, calls back at the end
 -- success: true / false. result: 'success', 'failed', 'timeout', 'cancelled', 'unavailable', 'busy' or 'error'.
+-- started (third value, 2.1.0): true once the player made his first input that plays (false = closed before starting).
 -- The result is decided on the player's computer: a server must never give a reward on this answer alone.
 
 ---@param name string
 ---@param opts table?
----@param cb any function (or function reference from another resource) called with success, result
+---@param cb any function (or function reference from another resource) called with success, result, started
 ---@return boolean? success nil when a callback was given
 ---@return string? result
+---@return boolean? started
 local function run(name, opts, cb)
     if cb ~= nil then
         CreateThread(function()
-            local success, result = MG.play(name, opts)
-            cb(success, result)
+            local success, result, started = MG.play(name, opts)
+            cb(success, result, started)
         end)
-        return nil, nil
+        return nil, nil, nil
     end
     return MG.play(name, opts)
 end

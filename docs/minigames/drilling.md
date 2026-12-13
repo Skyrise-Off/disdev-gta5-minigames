@@ -19,6 +19,9 @@ local success, result = exports['disdev-gta5-minigames']:Drilling({ style = 'fle
 | `pins` | 3 | Pins along the hole (discs on the vault styles) |
 | `animation` | `true` | The player holds the drill (prop, clip, sparks); `false` = screen only |
 | `texts` | English | `hintCancel`, `hintSpeed`, `hintPush` |
+| `hints` | `true` | Key hints bottom right: Cancel, Speed, Push. `'cancel'` = only the cancel key (X, or your `cancelKey`); `false` = none |
+| `cancelKey` | none | Extra control (or list) that quits, result `cancelled`. X and Escape keep working |
+| `onStart` | none | Called once when the player first spins or pushes the drill (see [API: started](../api.md#started-or-closed-before-starting)) |
 
 | Preset | seconds | jams | pins |
 |---|:-:|:-:|:-:|

@@ -6,7 +6,8 @@
 -- HackConnect.exe on the desktop, moves the selector over the grid of scrolling numbers and confirms on the IP address
 -- before the countdown ends. A wrong pick costs a life.
 -- The movie is driven as the game's own scripts drive it (SET_LIVES, SET_SPEED, OPEN_APP(0), SET_INPUT_EVENT 8-11):
--- Options: lives, seconds, speed, texts.
+-- Options: lives, seconds, speed, texts,
+-- plus the common options hints, cancelKey and onStart (docs/api.md).
 
 local Util, Pc = MG.Util, MG.HackingPc
 
@@ -79,7 +80,8 @@ local function connect(handle, opts, session)
     while not session.cancelled do
         Util.frame()
         Pc.draw(handle)
-        if Util.anyPressed(Pc.QUIT) then
+        Util.cancelHelp(session)
+        if Util.quit(session, Pc.QUIT) then
             Util.stopSound(countdown)
             return 'cancelled'
         end
@@ -117,6 +119,7 @@ end
 
 MG.register('hackconnect', {
     minBuild = 0,
+    cancelHint = Util.ESCAPE,
     play = function(opts, session)
         local handle = Pc.open()
         if not handle then

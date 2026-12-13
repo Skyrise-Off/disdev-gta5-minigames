@@ -86,6 +86,13 @@ local ok = exports['disdev-gta5-minigames']:BruteForce({
     texts = { granted = 'ACCÈS AUTORISÉ', denied = 'ACCÈS REFUSÉ' },
 })
 
+-- Only the cancel key hint, X also cancels, and know whether the player started
+local drilled, result, started = exports['disdev-gta5-minigames']:Drilling({
+    hints = 'cancel', -- or false: no key hint at all
+    cancelKey = 73, -- X
+    onStart = function() TriggerServerEvent('myheist:drillStarted') end,
+})
+
 -- Stop it when the player dies or walks away
 exports['disdev-gta5-minigames']:Cancel()
 ```
@@ -100,6 +107,7 @@ disdev-gta5-minigames/        the resource (drop this folder in your resources)
   client/core/                config (presets, texts), helpers, session, hacking computer
   client/games/               one file per minigame
   shared/rules/               game rules without natives (drill, safe, data crack)
+  shared/options.lua          options shared by every minigame (hints, cancelKey, onStart)
 docs/                         API, one page per minigame, planned minigames, research
 tests/run.lua                 tests of the rules: lua tests/run.lua
 ```

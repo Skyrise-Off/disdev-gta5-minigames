@@ -91,15 +91,17 @@ function Pc.countdown(handle, clock, msLeft)
 end
 
 ---Waits until the player double-clicks one of the two programs of the desktop (or powers off / quits).
+---Opening a program counts as the start of the game (MG.start).
 ---@param handle integer
----@param session { cancelled: boolean }
+---@param session MGSession
 ---@return integer? answer CONNECT_ICON or CRACK_ICON, nil = the player left
 function Pc.waitProgram(handle, session)
     local cursor, pending = { x = -1.0, y = -1.0 }, nil
     while not session.cancelled do
         Util.frame()
         Pc.draw(handle)
-        if Util.anyPressed(Pc.QUIT) then
+        Util.cancelHelp(session)
+        if Util.quit(session, Pc.QUIT) then
             return nil
         end
         Pc.cursor(handle, cursor)
@@ -109,6 +111,7 @@ function Pc.waitProgram(handle, session)
             if id == Pc.ANSWER.POWER_OFF then
                 return nil
             elseif id == Pc.ANSWER.CONNECT_ICON or id == Pc.ANSWER.CRACK_ICON then
+                MG.start(session) -- opening the program starts the game
                 return id
             end
         elseif not pending and Util.anyPressed(Pc.SELECT) then
