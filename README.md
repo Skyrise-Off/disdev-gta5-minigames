@@ -60,13 +60,13 @@ Want to try them first? Add `setr disdev_minigames_demo true` to `server.cfg` an
 | Minigame | Export | Where the game uses it | Status |
 |---|---|---|---|
 | [BruteForce](docs/minigames/bruteforce.md) | `BruteForce` | The Bureau Raid (story), GTA Online heists | Tested in game |
-| [HackConnect](docs/minigames/hack-connect.md) | `HackConnect` | The Bureau Raid (story), GTA Online heists | Experimental |
-| [Data crack](docs/minigames/data-crack.md) | `DataCrack` | The Bureau Raid (story), Humane Labs preparation | Experimental |
+| [HackConnect](docs/minigames/hack-connect.md) | `HackConnect` | The Bureau Raid (story), GTA Online heists | Tested in game |
+| [Data crack](docs/minigames/data-crack.md) | `DataCrack` | The Bureau Raid (story), Humane Labs preparation | Tested in game |
 | [Drilling: Fleeca](docs/minigames/drilling.md) | `Drilling` `style = 'fleeca'` | The Fleeca Job | Tested in game |
-| [Drilling: vault, laser](docs/minigames/drilling.md) | `Drilling` `style = 'vault'` / `'laser'` | The Diamond Casino Heist (build 2060+) | Experimental |
-| [Safe cracking](docs/minigames/safe-crack.md) | `SafeCrack` | Biker work, casino heist, Tuners robberies | Experimental |
+| [Drilling: vault, laser](docs/minigames/drilling.md) | `Drilling` `style = 'vault'` / `'laser'` | The Diamond Casino Heist (build 2060+) | Tested in game |
+| [Safe cracking](docs/minigames/safe-crack.md) | `SafeCrack` | Biker work, casino heist, Tuners robberies | Tested in game |
 
-**Tested in game**: the same movie calls run in DisDev heist scripts on game build 3889. **Experimental**: driven exactly as the game's scripts drive it, waiting for confirmation in game: [tell us](https://github.com/Skyrise-Off/gta5-minigames/issues/new/choose) if one misbehaves.
+**Tested in game**: every minigame was played on FiveM with game build 3889. [Tell us](https://github.com/Skyrise-Off/gta5-minigames/issues/new/choose) if one misbehaves on another build.
 
 **Planned** (sprite-based screens that need their full logic rewritten): fingerprint clone, keypad order, voltage, circuit snake, hotwire, and the two 2024 hacks. What we already know about each is in [docs/planned.md](docs/planned.md), along with the moments GTA V plays as animations only (thermite, keycard, lockpick): there is no lockpicking screen in the game.
 
@@ -106,7 +106,7 @@ tests/run.lua                 tests of the rules: lua tests/run.lua
 
 ## Contributing
 
-Bug reports, in-game confirmations of the experimental minigames and pull requests are welcome: read [CONTRIBUTING.md](CONTRIBUTING.md). Each release is listed in the [changelog](CHANGELOG.md). Everyone follows our [code of conduct](CODE_OF_CONDUCT.md).
+Bug reports, pull requests are welcome: read [CONTRIBUTING.md](CONTRIBUTING.md). Each release is listed in the [changelog](CHANGELOG.md). Everyone follows our [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Help
 

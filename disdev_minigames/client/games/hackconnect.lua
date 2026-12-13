@@ -6,7 +6,6 @@
 -- HackConnect.exe on the desktop, moves the selector over the grid of scrolling numbers and confirms on the IP address
 -- before the countdown ends. A wrong pick costs a life.
 -- The movie is driven as the game's own scripts drive it (SET_LIVES, SET_SPEED, OPEN_APP(0), SET_INPUT_EVENT 8-11):
--- EXPERIMENTAL until it is confirmed in game (see the docs).
 -- Options: lives, seconds, speed, texts.
 
 local Util, Pc = MG.Util, MG.HackingPc

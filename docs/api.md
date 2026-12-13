@@ -19,10 +19,10 @@ end)
 | Export | Minigame | Docs |
 |---|---|---|
 | `BruteForce(opts?, cb?)` | Password cracker of the hacking computer | [bruteforce.md](minigames/bruteforce.md) |
-| `HackConnect(opts?, cb?)` | IP finder of the hacking computer (experimental) | [hack-connect.md](minigames/hack-connect.md) |
-| `DataCrack(opts?, cb?)` | hackingNG download hack (experimental) | [data-crack.md](minigames/data-crack.md) |
+| `HackConnect(opts?, cb?)` | IP finder of the hacking computer | [hack-connect.md](minigames/hack-connect.md) |
+| `DataCrack(opts?, cb?)` | hackingNG download hack | [data-crack.md](minigames/data-crack.md) |
 | `Drilling(opts?, cb?)` | Fleeca drill, casino vault drill and laser drill | [drilling.md](minigames/drilling.md) |
-| `SafeCrack(opts?, cb?)` | Dial safe (experimental) | [safe-crack.md](minigames/safe-crack.md) |
+| `SafeCrack(opts?, cb?)` | Dial safe | [safe-crack.md](minigames/safe-crack.md) |
 | `Play(name, opts?, cb?)` | Any of them by name: `'bruteforce'`, `'hackconnect'`, `'datacrack'`, `'drilling'`, `'safecrack'` | |
 
 ### Results

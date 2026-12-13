@@ -1,6 +1,6 @@
 # Safe cracking (dial)
 
-> Status: **implemented, experimental**: the rules, sprites, sounds and clips come from the game's script, not yet confirmed in game.
+> Status: **implemented, tested in game** (FiveM, game build 3889). Every value comes from the game's script.
 
 A combination dial of 100 numbers. Turn it with A / D (left stick); the closer the dial is to the number, the more it shakes and the higher the tumbler sound. Stay on the number to drop the pin. After each pin, turn **the other way**: turning the same way sends you back to the first number. Three pins = the safe opens.
 

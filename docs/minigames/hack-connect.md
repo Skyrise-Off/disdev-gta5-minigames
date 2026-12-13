@@ -1,6 +1,6 @@
 # HackConnect (hacking computer)
 
-> Status: **implemented, experimental**: driven exactly as the game's scripts drive it, not yet confirmed in game.
+> Status: **implemented, tested in game** (FiveM, game build 3889). Every value comes from the game's script.
 
 The IP finder of the game's hacking computer. The player double-clicks **HackConnect.exe**; a grid of numbers scrolls and the player moves the selector onto the IP address and confirms before the countdown ends. A wrong pick costs a life.
 

@@ -1,6 +1,6 @@
 # Drilling (Fleeca drill, casino vault drill, laser drill)
 
-> Status: `fleeca` **implemented, tested in game** (the same code ships in a DisDev heist script). `vault` and `laser` **implemented, experimental**.
+> Status: `fleeca`, `vault` and `laser` **implemented, tested in game** (FiveM, game build 3889).
 
 The player holds the drill against the lock. Hold the left mouse button (right trigger) to spin it, push with W / S (left stick). Pushing heats the bit; too hot and it jams. Reach the end of the hole to win.
 

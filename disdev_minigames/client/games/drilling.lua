@@ -6,7 +6,7 @@
 -- its sparks. Hold the left mouse button (right trigger) to spin the drill, push forward with W / S (left stick).
 -- Too hot = the bit jams. Rules: shared/rules/drill.lua.
 -- Styles: 'fleeca' (DRILLING movie, safety deposit boxes of The Fleeca Job), 'vault' (VAULT_DRILL, casino vault door)
--- and 'laser' (VAULT_LASER, casino vault door). 'vault' and 'laser' are EXPERIMENTAL (see the docs).
+-- and 'laser' (VAULT_LASER, casino vault door).
 -- Options: style, seconds, jams, pins, animation (default true: the player holds the drill), texts.
 
 local Util, Rules = MG.Util, MG.Rules.Drill

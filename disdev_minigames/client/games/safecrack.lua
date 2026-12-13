@@ -5,7 +5,7 @@
 -- Safe cracking (docs/minigames/safe-crack.md): the game's dial (« MPSafeCracking » textures), its tumbler sounds and
 -- the player's safe-cracking animations. Turn the dial with A / D (left stick); the dial shakes and the tumbler sound
 -- rises as the number gets close; stay on it to drop the pin. After each pin, turn the other way. Rules:
--- shared/rules/safe.lua. EXPERIMENTAL until it is confirmed in game.
+-- shared/rules/safe.lua.
 -- Options: locks (1-3), tolerance (degrees), holdMs, seconds (optional time limit), animation (default true), texts.
 
 local Util, Rules = MG.Util, MG.Rules.Safe
