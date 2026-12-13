@@ -1,5 +1,5 @@
--- DisDev Minigames - GTA V minigames for FiveM scripts
--- By DisDev - Discord: https://discord.gg/DrSNm7w7tP - https://github.com/Skyrise-Off/gta5-minigames
+-- DisDev GTA5 Minigames - GTA V minigames for FiveM scripts
+-- By DisDev - Discord: https://discord.gg/DrSNm7w7tP - https://github.com/Skyrise-Off/disdev-gta5-minigames
 -- MIT License - see LICENSE. Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.
 
 -- BruteForce (docs/minigames/bruteforce.md): the password cracker of the game's hacking computer. The player opens

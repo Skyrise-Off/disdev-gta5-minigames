@@ -5,7 +5,7 @@
 The player holds the drill against the lock. Hold the left mouse button (right trigger) to spin it, push with W / S (left stick). Pushing heats the bit; too hot and it jams. Reach the end of the hole to win.
 
 ```lua
-local success, result = exports.disdev_minigames:Drilling({ style = 'fleeca', difficulty = 'normal' })
+local success, result = exports['disdev-gta5-minigames']:Drilling({ style = 'fleeca', difficulty = 'normal' })
 ```
 
 ## Options

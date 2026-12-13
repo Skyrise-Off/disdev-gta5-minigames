@@ -5,7 +5,7 @@
 A combination dial of 100 numbers. Turn it with A / D (left stick); the closer the dial is to the number, the more it shakes and the higher the tumbler sound. Stay on the number to drop the pin. After each pin, turn **the other way**: turning the same way sends you back to the first number. Three pins = the safe opens.
 
 ```lua
-local success, result = exports.disdev_minigames:SafeCrack({ difficulty = 'normal' })
+local success, result = exports['disdev-gta5-minigames']:SafeCrack({ difficulty = 'normal' })
 ```
 
 ## Options

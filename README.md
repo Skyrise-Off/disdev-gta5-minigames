@@ -1,6 +1,6 @@
 <div align="center">
 
-# DisDev Minigames
+# DisDev GTA5 Minigames
 
 [![Minigames](https://img.shields.io/badge/minigames-5%20%2B%203%20styles-7C3AED?style=for-the-badge)](#minigames)
 [![License](https://img.shields.io/badge/license-MIT-7C3AED?style=for-the-badge)](LICENSE)
@@ -8,13 +8,13 @@
 [![Discord](https://img.shields.io/badge/Discord-join%20us-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/DrSNm7w7tP)
 [![Patreon](https://img.shields.io/badge/Patreon-support-F96854?style=for-the-badge&logo=patreon&logoColor=white)](https://www.patreon.com/disdevoff)
 
-[![Release](https://img.shields.io/github/v/release/Skyrise-Off/gta5-minigames?style=flat-square&labelColor=23252f&color=7c3aed)](https://github.com/Skyrise-Off/gta5-minigames/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Skyrise-Off/gta5-minigames/total?style=flat-square&labelColor=23252f&color=7c3aed)](https://github.com/Skyrise-Off/gta5-minigames/releases)
-[![Stars](https://img.shields.io/github/stars/Skyrise-Off/gta5-minigames?style=flat-square&labelColor=23252f&color=7c3aed)](https://github.com/Skyrise-Off/gta5-minigames/stargazers)
-[![Forks](https://img.shields.io/github/forks/Skyrise-Off/gta5-minigames?style=flat-square&labelColor=23252f&color=7c3aed)](https://github.com/Skyrise-Off/gta5-minigames/forks)
-[![Last commit](https://img.shields.io/github/last-commit/Skyrise-Off/gta5-minigames?style=flat-square&labelColor=23252f&color=7c3aed)](https://github.com/Skyrise-Off/gta5-minigames/commits/main)
-[![Open issues](https://img.shields.io/github/issues/Skyrise-Off/gta5-minigames?style=flat-square&labelColor=23252f&color=7c3aed)](https://github.com/Skyrise-Off/gta5-minigames/issues)
-[![Visitors](https://hits.sh/github.com/Skyrise-Off/gta5-minigames.svg?style=flat-square&label=visitors&labelColor=%2323252f&color=%237c3aed)](https://github.com/Skyrise-Off/gta5-minigames)
+[![Release](https://img.shields.io/github/v/release/Skyrise-Off/disdev-gta5-minigames?style=flat-square&labelColor=23252f&color=7c3aed)](https://github.com/Skyrise-Off/disdev-gta5-minigames/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Skyrise-Off/disdev-gta5-minigames/total?style=flat-square&labelColor=23252f&color=7c3aed)](https://github.com/Skyrise-Off/disdev-gta5-minigames/releases)
+[![Stars](https://img.shields.io/github/stars/Skyrise-Off/disdev-gta5-minigames?style=flat-square&labelColor=23252f&color=7c3aed)](https://github.com/Skyrise-Off/disdev-gta5-minigames/stargazers)
+[![Forks](https://img.shields.io/github/forks/Skyrise-Off/disdev-gta5-minigames?style=flat-square&labelColor=23252f&color=7c3aed)](https://github.com/Skyrise-Off/disdev-gta5-minigames/forks)
+[![Last commit](https://img.shields.io/github/last-commit/Skyrise-Off/disdev-gta5-minigames?style=flat-square&labelColor=23252f&color=7c3aed)](https://github.com/Skyrise-Off/disdev-gta5-minigames/commits/main)
+[![Open issues](https://img.shields.io/github/issues/Skyrise-Off/disdev-gta5-minigames?style=flat-square&labelColor=23252f&color=7c3aed)](https://github.com/Skyrise-Off/disdev-gta5-minigames/issues)
+[![Visitors](https://hits.sh/github.com/Skyrise-Off/disdev-gta5-minigames.svg?style=flat-square&label=visitors&labelColor=%2323252f&color=%237c3aed)](https://github.com/Skyrise-Off/disdev-gta5-minigames)
 
 **The minigames of GTA V, ready to drop into any FiveM script. One line of Lua, the game's own screens.**
 
@@ -30,7 +30,7 @@
 The hacking computer, the drill, the safe dial: the screens you know from the story and GTA Online heists, wrapped in one standalone resource with a simple API.
 
 - **The real thing.** The game's scaleform movies (`HACKING_PC`, `DRILLING`, `VAULT_DRILL`, `VAULT_LASER`) and textures (`hackingNG`, `MPSafeCracking`), with the game's sounds, props, particles and animations.
-- **One call.** `local success = exports.disdev_minigames:BruteForce()`: waits and returns, or calls you back.
+- **One call.** `local success = exports['disdev-gta5-minigames']:BruteForce()`: waits and returns, or calls you back.
 - **Difficulty in one word.** `'easy'`, `'normal'`, `'hard'`; `normal` uses the game's own values where they are known. Every value can be overridden.
 - **Standalone.** No framework, no ox_lib, no NUI. ESX, QBCore, Qbox, vRP or your own: it does not care.
 - **0.00 ms at rest.** No thread runs until a minigame is on screen; everything is freed when it ends.
@@ -39,12 +39,12 @@ The hacking computer, the drill, the safe dial: the screens you know from the st
 
 ## Quick start
 
-1. Download the [latest release](https://github.com/Skyrise-Off/gta5-minigames/releases/latest) and put the `disdev_minigames` folder in your `resources`.
-2. Add `ensure disdev_minigames` to your `server.cfg`.
+1. Download the [latest release](https://github.com/Skyrise-Off/disdev-gta5-minigames/releases/latest) and put the `disdev-gta5-minigames` folder in your `resources`.
+2. Add `ensure disdev-gta5-minigames` to your `server.cfg`.
 3. Call it from any client script:
 
 ```lua
-local success, result = exports.disdev_minigames:BruteForce({ difficulty = 'normal' })
+local success, result = exports['disdev-gta5-minigames']:BruteForce({ difficulty = 'normal' })
 if success then
     TriggerServerEvent('myheist:hacked') -- the server checks everything again
 end
@@ -53,7 +53,7 @@ end
 > [!IMPORTANT]
 > The result is decided on the player's computer. Never give a reward on it alone: your server must check the distance, the item, the time and the cooldown. See [API: security](docs/api.md#security-never-trust-the-result).
 
-Want to try them first? Add `setr disdev_minigames_demo true` to `server.cfg` and type `/minigame drilling` in game.
+Want to try them first? Add `setr disdev_gta5_minigames_demo true` to `server.cfg` and type `/minigame drilling` in game.
 
 ## Minigames
 
@@ -66,7 +66,7 @@ Want to try them first? Add `setr disdev_minigames_demo true` to `server.cfg` an
 | [Drilling: vault, laser](docs/minigames/drilling.md) | `Drilling` `style = 'vault'` / `'laser'` | The Diamond Casino Heist (build 2060+) | Tested in game |
 | [Safe cracking](docs/minigames/safe-crack.md) | `SafeCrack` | Biker work, casino heist, Tuners robberies | Tested in game |
 
-**Tested in game**: every minigame was played on FiveM with game build 3889. [Tell us](https://github.com/Skyrise-Off/gta5-minigames/issues/new/choose) if one misbehaves on another build.
+**Tested in game**: every minigame was played on FiveM with game build 3889. [Tell us](https://github.com/Skyrise-Off/disdev-gta5-minigames/issues/new/choose) if one misbehaves on another build.
 
 **Planned** (sprite-based screens that need their full logic rewritten): fingerprint clone, keypad order, voltage, circuit snake, hotwire, and the two 2024 hacks. What we already know about each is in [docs/planned.md](docs/planned.md), along with the moments GTA V plays as animations only (thermite, keycard, lockpick): there is no lockpicking screen in the game.
 
@@ -74,12 +74,12 @@ Want to try them first? Add `setr disdev_minigames_demo true` to `server.cfg` an
 
 ```lua
 -- Callback form, from anywhere
-exports.disdev_minigames:Drilling({ style = 'fleeca', difficulty = 'hard' }, function(success, result)
+exports['disdev-gta5-minigames']:Drilling({ style = 'fleeca', difficulty = 'hard' }, function(success, result)
     print('drill:', result) -- success, failed, cancelled...
 end)
 
 -- Your own texts and values
-local ok = exports.disdev_minigames:BruteForce({
+local ok = exports['disdev-gta5-minigames']:BruteForce({
     lives = 3,
     seconds = 40,
     word = 'BLACKBOX',
@@ -87,7 +87,7 @@ local ok = exports.disdev_minigames:BruteForce({
 })
 
 -- Stop it when the player dies or walks away
-exports.disdev_minigames:Cancel()
+exports['disdev-gta5-minigames']:Cancel()
 ```
 
 Full reference: [docs/api.md](docs/api.md).
@@ -95,7 +95,7 @@ Full reference: [docs/api.md](docs/api.md).
 ## Repository layout
 
 ```text
-disdev_minigames/             the resource (drop this folder in your resources)
+disdev-gta5-minigames/        the resource (drop this folder in your resources)
   client/api.lua              the exports
   client/core/                config (presets, texts), helpers, session, hacking computer
   client/games/               one file per minigame
@@ -111,7 +111,7 @@ Bug reports, pull requests are welcome: read [CONTRIBUTING.md](CONTRIBUTING.md).
 ## Help
 
 - **Question:** open a ticket on our [Discord](https://discord.gg/DrSNm7w7tP).
-- **Bug:** [open an issue](https://github.com/Skyrise-Off/gta5-minigames/issues/new/choose).
+- **Bug:** [open an issue](https://github.com/Skyrise-Off/disdev-gta5-minigames/issues/new/choose).
 
 If this resource is useful to you, a star helps others find it. You can also support our free work on [Patreon](https://www.patreon.com/disdevoff): it is optional, and the resource stays free for everyone.
 

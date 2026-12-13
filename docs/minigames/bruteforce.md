@@ -5,7 +5,7 @@
 The password cracker of the game's hacking computer. The player double-clicks **BruteForce.exe** on the desktop. Each of the 8 columns scrolls letters; one letter of the password passes in each column and the player clicks it while it is inside the window. A wrong letter costs a life. All 8 letters before the countdown ends = access granted.
 
 ```lua
-local success, result = exports.disdev_minigames:BruteForce({ difficulty = 'normal' })
+local success, result = exports['disdev-gta5-minigames']:BruteForce({ difficulty = 'normal' })
 ```
 
 ## Options

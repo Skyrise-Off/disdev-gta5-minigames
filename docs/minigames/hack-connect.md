@@ -5,7 +5,7 @@
 The IP finder of the game's hacking computer. The player double-clicks **HackConnect.exe**; a grid of numbers scrolls and the player moves the selector onto the IP address and confirms before the countdown ends. A wrong pick costs a life.
 
 ```lua
-local success, result = exports.disdev_minigames:HackConnect({ difficulty = 'normal' })
+local success, result = exports['disdev-gta5-minigames']:HackConnect({ difficulty = 'normal' })
 ```
 
 ## Options

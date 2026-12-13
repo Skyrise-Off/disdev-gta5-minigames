@@ -1,6 +1,6 @@
 # API
 
-Every export is **client side**. The resource name is `disdev_minigames`.
+Every export is **client side**. The resource name is `disdev-gta5-minigames`.
 
 ## Play a minigame
 
@@ -8,10 +8,10 @@ Two ways to call each one:
 
 ```lua
 -- 1. Wait for the end (call it from a thread: a command, an event handler, CreateThread...)
-local success, result = exports.disdev_minigames:BruteForce({ difficulty = 'hard' })
+local success, result = exports['disdev-gta5-minigames']:BruteForce({ difficulty = 'hard' })
 
 -- 2. Callback: returns at once, calls you back at the end
-exports.disdev_minigames:Drilling({ style = 'fleeca' }, function(success, result)
+exports['disdev-gta5-minigames']:Drilling({ style = 'fleeca' }, function(success, result)
     print(success, result)
 end)
 ```
@@ -61,7 +61,7 @@ The minigame runs on the player's computer; a cheater can make any export return
 
 ```lua
 -- client
-local success = exports.disdev_minigames:BruteForce({ difficulty = 'normal' })
+local success = exports['disdev-gta5-minigames']:BruteForce({ difficulty = 'normal' })
 TriggerServerEvent('myheist:hackDone', success)
 
 -- server: decide here, never only from `success`
@@ -80,4 +80,4 @@ Nothing runs while no minigame is on screen (no thread, no loop: 0.00 ms). While
 
 ## Test command
 
-Off by default. Add `setr disdev_minigames_demo true` to `server.cfg`, restart, then type `/minigame <name> [easy|normal|hard] [style]`, for example `/minigame drilling hard laser`.
+Off by default. Add `setr disdev_gta5_minigames_demo true` to `server.cfg`, restart, then type `/minigame <name> [easy|normal|hard] [style]`, for example `/minigame drilling hard laser`.

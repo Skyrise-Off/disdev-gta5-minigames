@@ -1,5 +1,5 @@
--- DisDev Minigames - GTA V minigames for FiveM scripts
--- By DisDev - Discord: https://discord.gg/DrSNm7w7tP - https://github.com/Skyrise-Off/gta5-minigames
+-- DisDev GTA5 Minigames - GTA V minigames for FiveM scripts
+-- By DisDev - Discord: https://discord.gg/DrSNm7w7tP - https://github.com/Skyrise-Off/disdev-gta5-minigames
 -- MIT License - see LICENSE. Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.
 
 -- Runs one minigame at a time. Every game registers itself with MG.register(name, def):
@@ -86,7 +86,7 @@ function MG.play(name, opts)
     end
     current = nil
     if not ok then
-        print(('^1[disdev_minigames] %s failed: %s^7'):format(name, tostring(result)))
+        print(('^1[disdev-gta5-minigames] %s failed: %s^7'):format(name, tostring(result)))
         return false, 'error'
     end
     if session.cancelled and result ~= 'success' then

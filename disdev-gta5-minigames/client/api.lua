@@ -1,10 +1,10 @@
--- DisDev Minigames - GTA V minigames for FiveM scripts
--- By DisDev - Discord: https://discord.gg/DrSNm7w7tP - https://github.com/Skyrise-Off/gta5-minigames
+-- DisDev GTA5 Minigames - GTA V minigames for FiveM scripts
+-- By DisDev - Discord: https://discord.gg/DrSNm7w7tP - https://github.com/Skyrise-Off/disdev-gta5-minigames
 -- MIT License - see LICENSE. Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.
 
 -- The public API (docs/api.md). Every minigame can be called two ways:
---   local success, result = exports.disdev_minigames:BruteForce(opts)      -- waits for the end (call it from a thread)
---   exports.disdev_minigames:BruteForce(opts, function(success, result) end) -- returns at once, calls back at the end
+--   local success, result = exports['disdev-gta5-minigames']:BruteForce(opts)        -- waits for the end (call it from a thread)
+--   exports['disdev-gta5-minigames']:BruteForce(opts, function(success, result) end) -- returns at once, calls back at the end
 -- success: true / false. result: 'success', 'failed', 'timeout', 'cancelled', 'unavailable', 'busy' or 'error'.
 -- The result is decided on the player's computer: a server must never give a reward on this answer alone.
 

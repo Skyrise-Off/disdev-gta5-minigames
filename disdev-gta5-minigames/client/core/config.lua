@@ -1,9 +1,9 @@
--- DisDev Minigames - GTA V minigames for FiveM scripts
--- By DisDev - Discord: https://discord.gg/DrSNm7w7tP - https://github.com/Skyrise-Off/gta5-minigames
+-- DisDev GTA5 Minigames - GTA V minigames for FiveM scripts
+-- By DisDev - Discord: https://discord.gg/DrSNm7w7tP - https://github.com/Skyrise-Off/disdev-gta5-minigames
 -- MIT License - see LICENSE. Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.
 
 -- Difficulty presets and default texts. A call picks a preset with `difficulty` ('easy', 'normal', 'hard') and can
--- override any single value: exports.disdev_minigames:BruteForce({ difficulty = 'hard', lives = 4 }).
+-- override any single value: exports['disdev-gta5-minigames']:BruteForce({ difficulty = 'hard', lives = 4 }).
 -- `normal` is the game's own value wherever the game's value is known (see each docs/minigames/*.md).
 
 MG = MG or {}

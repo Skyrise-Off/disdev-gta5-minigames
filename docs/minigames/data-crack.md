@@ -5,7 +5,7 @@
 The download hack shown over the hacking computer. Eight blocks move up and down, each one faster than the one before; the highlighted block must be locked while it crosses the window in the middle. A miss unlocks the previous block. All eight locked = the data is cracked.
 
 ```lua
-local success, result = exports.disdev_minigames:DataCrack({ difficulty = 'normal' })
+local success, result = exports['disdev-gta5-minigames']:DataCrack({ difficulty = 'normal' })
 ```
 
 ## Options

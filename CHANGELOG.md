@@ -6,6 +6,13 @@ a new minigame or option makes a minor release (1.1.0…), a fix a patch release
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-13
+
+### Changed
+
+- Renamed repository and resource to `disdev-gta5-minigames`; exports and demo convar renamed. **Breaking:** the resource folder is now `disdev-gta5-minigames` (`ensure disdev-gta5-minigames`), calls become `exports['disdev-gta5-minigames']:BruteForce(...)` instead of `exports.disdev_minigames:BruteForce(...)`, and the test command is turned on with `setr disdev_gta5_minigames_demo true`.
+- Display name: DisDev GTA5 Minigames.
+
 ## [1.0.0] - 2026-12-13
 
 ### Added
@@ -21,5 +28,6 @@ a new minigame or option makes a minor release (1.1.0…), a fix a patch release
 - Tests of the game rules (`lua tests/run.lua`).
 - Every minigame tested in game on FiveM, game build 3889.
 
-[Unreleased]: https://github.com/Skyrise-Off/gta5-minigames/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/Skyrise-Off/gta5-minigames/releases/tag/v1.0.0
+[Unreleased]: https://github.com/Skyrise-Off/disdev-gta5-minigames/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/Skyrise-Off/disdev-gta5-minigames/compare/v1.0.0...v2.0.0
+[1.0.0]: https://github.com/Skyrise-Off/disdev-gta5-minigames/releases/tag/v1.0.0

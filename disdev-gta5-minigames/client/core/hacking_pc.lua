@@ -1,5 +1,5 @@
--- DisDev Minigames - GTA V minigames for FiveM scripts
--- By DisDev - Discord: https://discord.gg/DrSNm7w7tP - https://github.com/Skyrise-Off/gta5-minigames
+-- DisDev GTA5 Minigames - GTA V minigames for FiveM scripts
+-- By DisDev - Discord: https://discord.gg/DrSNm7w7tP - https://github.com/Skyrise-Off/disdev-gta5-minigames
 -- MIT License - see LICENSE. Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.
 
 -- The game's hacking computer, the HACKING_PC scaleform movie (docs/minigames/bruteforce.md): its desktop, its cursor,

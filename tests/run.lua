@@ -1,5 +1,5 @@
--- DisDev Minigames - GTA V minigames for FiveM scripts
--- By DisDev - Discord: https://discord.gg/DrSNm7w7tP - https://github.com/Skyrise-Off/gta5-minigames
+-- DisDev GTA5 Minigames - GTA V minigames for FiveM scripts
+-- By DisDev - Discord: https://discord.gg/DrSNm7w7tP - https://github.com/Skyrise-Off/disdev-gta5-minigames
 -- MIT License - see LICENSE. Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.
 
 -- Tests of the game rules (shared/rules/*.lua), which use no native. Run from the repository root with Lua 5.4:
@@ -7,7 +7,7 @@
 
 local root = (arg and arg[0] or ''):match('^(.*)[/\\]tests[/\\]') or '.'
 for _, file in ipairs({ 'drill', 'safe', 'pulse' }) do
-    dofile(root .. '/disdev_minigames/shared/rules/' .. file .. '.lua')
+    dofile(root .. '/disdev-gta5-minigames/shared/rules/' .. file .. '.lua')
 end
 local Drill, Safe, Pulse = MG.Rules.Drill, MG.Rules.Safe, MG.Rules.Pulse
 

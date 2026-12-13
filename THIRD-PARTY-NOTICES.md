@@ -8,7 +8,7 @@ The scaleform movies (`HACKING_PC`, `DRILLING`, `VAULT_DRILL`, `VAULT_LASER`, `I
 
 The facts in the documentation (names, values, timings) were read in the public decompiled scripts and data dumps listed in [docs/research.md](docs/research.md). No code of the game was copied.
 
-DisDev Minigames is not affiliated with, approved, sponsored or endorsed by Rockstar Games or Take-Two Interactive.
+DisDev GTA5 Minigames is not affiliated with, approved, sponsored or endorsed by Rockstar Games or Take-Two Interactive.
 
 ## Brand glyphs (Simple Icons)
 

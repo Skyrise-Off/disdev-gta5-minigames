@@ -27,5 +27,5 @@ body:
     id: console
     attributes:
       label: F8 console
-      description: Any error printed by disdev_minigames.
+      description: Any error printed by disdev-gta5-minigames.
       render: text
