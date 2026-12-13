@@ -17,6 +17,11 @@ a new minigame or option makes a minor release (1.1.0…), a fix a patch release
 - A style can have its own difficulty presets (`MG.Config.presets.fingerprint_island`).
 - Tests of the new rules (`lua tests/run.lua`).
 
+### Fixed
+
+- 2.0.0 notes named the demo convar `disdev_minigames_demo`; the real name is `disdev_gta5_minigames_demo` (corrected below).
+
+
 ## [2.1.0] - 2026-12-13
 
 ### Added
@@ -44,7 +49,7 @@ a new minigame or option makes a minor release (1.1.0…), a fix a patch release
 - Drilling in three styles: Fleeca (`DRILLING`), casino vault (`VAULT_DRILL`) and laser (`VAULT_LASER`), with the drill prop, animations, sparks and sounds.
 - Safe cracking on the game's dial (`MPSafeCracking`) with its rules, sounds and animations.
 - Difficulty presets `easy`, `normal`, `hard`; every value and text can be overridden per call.
-- `/minigame` test command, off by default (`setr disdev_minigames_demo true`).
+- `/minigame` test command, off by default (`setr disdev_gta5_minigames_demo true`).
 - Documentation: API, one page per minigame (missions, animations, how the movie is driven), planned minigames, research and sources.
 - Tests of the game rules (`lua tests/run.lua`).
 - Every minigame tested in game on FiveM, game build 3889.
