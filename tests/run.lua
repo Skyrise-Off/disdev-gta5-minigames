@@ -7,11 +7,13 @@
 --   lua tests/run.lua
 
 local root = (arg and arg[0] or ''):match('^(.*)[/\\]tests[/\\]') or '.'
-for _, file in ipairs({ 'drill', 'safe', 'pulse' }) do
+for _, file in ipairs({ 'common', 'drill', 'safe', 'pulse', 'print_match', 'print_slices', 'keypad', 'voltage' }) do
     dofile(root .. '/disdev-gta5-minigames/shared/rules/' .. file .. '.lua')
 end
 dofile(root .. '/disdev-gta5-minigames/shared/options.lua')
 local Drill, Safe, Pulse, Options = MG.Rules.Drill, MG.Rules.Safe, MG.Rules.Pulse, MG.Options
+local Common, Match, Slices = MG.Rules.Common, MG.Rules.PrintMatch, MG.Rules.PrintSlices
+local Keypad, Voltage = MG.Rules.Keypad, MG.Rules.Voltage
 
 local passed, failed = 0, 0
 local function test(name, fn)
@@ -223,6 +225,317 @@ test('options: onStart takes a function or a callable reference only', function(
     check(Options.callback(ref) == ref)
     check(Options.callback({}) == nil and Options.callback('fn') == nil and Options.callback(1) == nil)
     check(Options.read({ onStart = fn, cancelKey = 73, hints = 'cancel' }).onStart == fn)
+end)
+
+-- Common ---------------------------------------------------------------------------------------------------------
+test('common: permutation holds each value once', function()
+    local p = Common.permutation(8, math.random)
+    local seen = {}
+    for i = 1, 8 do
+        check(p[i] >= 0 and p[i] <= 7 and not seen[p[i]])
+        seen[p[i]] = true
+    end
+end)
+
+test('common: clamp rounds, bounds and falls back on bad values', function()
+    check(Common.clamp(2.6, 1, 4, 3) == 3 and Common.clamp(9, 1, 4, 3) == 4 and Common.clamp(-1, 1, 4, 3) == 1)
+    check(Common.clamp('x', 1, 4, 3) == 3 and Common.clamp(0 / 0, 1, 4, 3) == 3 and Common.clamp(nil, 1, 4, 2) == 2)
+    check(Common.ms(1, 240) == 5000 and Common.ms(nil, 240) == 240000 and Common.ms(30, 240) == 30000)
+end)
+
+-- Fingerprint (casino) -------------------------------------------------------------------------------------------
+---Selects the 4 right tiles of the print on screen, moving the cursor like a player would.
+local function selectRight(s)
+    for _, tile in ipairs(s.tiles[s.current]) do
+        if tile.correct and not tile.selected then
+            s.cursor = tile.pos
+            check(Match.toggle(s) == 'select')
+        end
+    end
+end
+
+---Runs the clock until an event comes out.
+local function until_(step, s, ms, limit)
+    for _ = 1, limit or 10000 do
+        local e = step(s, ms)
+        if e then
+            return e
+        end
+    end
+end
+
+test('fingerprint: presets are clamped', function()
+    local s = Match.new({ prints = 9, lives = 0, seconds = 1, resetChance = 500 })
+    check(s.prints == Match.PRINTS and s.lives == 1 and s.totalMs == 5000 and s.resetChance == 100)
+end)
+
+test('fingerprint: each print has 4 right tiles among 8', function()
+    local s = Match.new({ prints = 4 })
+    for p = 1, 4 do
+        local right = 0
+        for _, tile in ipairs(s.tiles[p]) do
+            right = right + (tile.correct and 1 or 0)
+        end
+        check(#s.tiles[p] == 8 and right == 4, 'print ' .. p)
+    end
+end)
+
+test('fingerprint: cursor wraps like the game (left/right in a row, up/down by rows)', function()
+    local s = Match.new({})
+    s.cursor = 0
+    Match.move(s, 'left')
+    check(s.cursor == 7, 'left from 0 = ' .. s.cursor)
+    Match.move(s, 'up')
+    check(s.cursor == 5)
+    s.cursor = 6
+    Match.move(s, 'down')
+    check(s.cursor == 0)
+end)
+
+test('fingerprint: a check needs 4 tiles; 5th selection refused', function()
+    local s = Match.new({})
+    check(not Match.check(s))
+    local n = 0
+    for pos = 0, 7 do
+        s.cursor = pos
+        if Match.toggle(s) == 'select' then
+            n = n + 1
+        end
+    end
+    check(n == 4 and s.chosen == 4)
+end)
+
+test('fingerprint: right tiles match, then the next print, then success', function()
+    local s = Match.new({ prints = 2, resetChance = 0 })
+    selectRight(s)
+    check(Match.check(s) and s.phase == 'process')
+    check(until_(Match.step, s, 100) == 'match')
+    check(until_(Match.step, s, 100) == 'next' and s.current == 2 and s.chosen == 0)
+    selectRight(s)
+    check(Match.check(s))
+    check(until_(Match.step, s, 100) == 'match')
+    check(until_(Match.step, s, 100) == 'success')
+end)
+
+test('fingerprint: a wrong check costs a life; the last life fails', function()
+    local s = Match.new({ lives = 2 })
+    local function wrong()
+        local n = 0
+        for _, tile in ipairs(s.tiles[s.current]) do
+            if tile.selected then
+                s.cursor = tile.pos
+                Match.toggle(s)
+            end
+        end
+        for _, tile in ipairs(s.tiles[s.current]) do
+            if n < 4 and (not tile.correct or n < 3) then
+                s.cursor = tile.pos
+                Match.toggle(s)
+                n = n + 1
+            end
+        end
+        check(Match.check(s))
+    end
+    wrong()
+    check(until_(Match.step, s, 100) == 'nomatch')
+    check(until_(Match.step, s, 100) == 'retry' and s.lives == 1)
+    wrong()
+    check(until_(Match.step, s, 100) == 'nomatch')
+    check(until_(Match.step, s, 100) == 'failed')
+end)
+
+test('fingerprint: the scrambler shuffles, then play resumes; the clock times out', function()
+    local s = Match.new({ seconds = 30, scramble = 10, resetChance = 0 })
+    check(until_(Match.step, s, 100) == 'shuffle' and not Match.active(s))
+    check(until_(Match.step, s, 100) == 'resume' and Match.active(s))
+    local e
+    for _ = 1, 10000 do
+        e = Match.step(s, 100)
+        if e == 'timeout' then
+            break
+        end
+    end
+    check(e == 'timeout')
+    check(Match.remaining(s) == 0)
+end)
+
+-- Fingerprint (island) -------------------------------------------------------------------------------------------
+test('fingerprint island: never starts solved; turning every row right solves it', function()
+    for _ = 1, 50 do
+        local s = Slices.new({ prints = 1 })
+        check(not Slices.solved(s.rows[1]))
+        local done = false
+        for row = 0, Slices.ROWS - 1 do
+            s.cursor = row
+            while s.rows[s.current][row + 1] ~= row and not done do
+                done = Slices.turn(s, 1)
+            end
+        end
+        check(done and s.phase == 'process')
+        check(until_(Slices.step, s, 100) == 'match')
+        check(until_(Slices.step, s, 100) == 'success')
+    end
+end)
+
+test('fingerprint island: turning wraps both ways, the clock pauses during a check', function()
+    local s = Slices.new({ prints = 2 })
+    s.cursor = 0
+    local first = s.rows[s.current][1]
+    Slices.turn(s, -1)
+    check(s.rows[s.current][1] == (first - 1) % 8 or s.phase == 'process')
+    Slices.move(s, 'up')
+    check(s.cursor == 7)
+    s.phase, s.phaseMs = 'process', 0
+    local before = s.elapsed
+    Slices.step(s, 500)
+    check(s.elapsed == before)
+end)
+
+-- Keypad -----------------------------------------------------------------------------------------------------------
+---Walks the keypad to its play phase.
+local function toPlay(s)
+    check(until_(Keypad.step, s, 100) == 'show')
+    check(until_(Keypad.step, s, 100) == 'play' and Keypad.active(s) and s.started)
+end
+
+test('keypad: code digits 0-8, pattern rows on the grid', function()
+    local s = Keypad.new({ stages = 4 })
+    for i = 1, 4 do
+        check(s.code[i] >= 0 and s.code[i] <= 8)
+        for c = 1, Keypad.COLUMNS do
+            local r = s.pattern[i][c]
+            check(r >= 1 and r <= Keypad.ROWS)
+        end
+    end
+end)
+
+test('keypad: the countdown waits for the end of the first pattern', function()
+    local s = Keypad.new({})
+    Keypad.step(s, 1000)
+    check(s.elapsed == 0 and Keypad.remaining(s) == s.totalMs)
+    toPlay(s)
+    Keypad.step(s, 1000)
+    check(s.elapsed == 1000)
+end)
+
+test('keypad: entering every pattern reveals the code and succeeds', function()
+    local s = Keypad.new({ stages = 2, resetChance = 0, scramble = 600 })
+    for stage = 1, 2 do
+        toPlay(s)
+        for c = 1, Keypad.COLUMNS do
+            s.cursor = s.pattern[stage][c]
+            check(Keypad.choose(s) == 'good')
+            check(Keypad.choose(s) == nil, 'no input while the dot blinks')
+            local e = Keypad.step(s, Keypad.FLASH_MS)
+            if c == Keypad.COLUMNS then
+                check(e == 'stagedone', tostring(e))
+            else
+                check(e == nil and s.phase == 'line' and not Keypad.active(s))
+                Keypad.step(s, Keypad.FLASH_MS)
+                check(Keypad.active(s) and s.column == c + 1)
+            end
+        end
+        check(until_(Keypad.step, s, 100) == (stage == 2 and 'success' or 'stage'))
+    end
+end)
+
+test('keypad: a wrong dot costs a life and is refused twice; the last life fails', function()
+    local s = Keypad.new({ lives = 2 })
+    toPlay(s)
+    s.cursor = s.pattern[1][1] % Keypad.ROWS + 1
+    check(Keypad.choose(s) == 'bad' and s.lives == 1)
+    check(Keypad.choose(s) == nil and s.lives == 1)
+    s.cursor = s.cursor % Keypad.ROWS + 1
+    if s.cursor == s.pattern[1][1] then
+        s.cursor = s.cursor % Keypad.ROWS + 1
+    end
+    check(Keypad.choose(s) == 'failed')
+end)
+
+test('keypad: the scrambler redraws the columns left, never on the bottom row', function()
+    local s = Keypad.new({ scramble = 5, resetChance = 0 })
+    toPlay(s)
+    s.cursor = s.pattern[1][1]
+    Keypad.choose(s)
+    local kept = s.pattern[1][1]
+    local e
+    for _ = 1, 10000 do
+        e = Keypad.step(s, 100)
+        if e == 'scramble' then
+            break
+        end
+    end
+    check(s.column == 2 and s.pattern[1][1] == kept and s.phase == 'scramble')
+    for c = 2, Keypad.COLUMNS do
+        check(s.pattern[1][c] < Keypad.ROWS)
+    end
+end)
+
+-- Voltage ----------------------------------------------------------------------------------------------------------
+test('voltage: puzzles are solvable and follow the game', function()
+    for _ = 1, 200 do
+        local s = Voltage.new({})
+        check(s.numbers[1] ~= s.numbers[2] and s.numbers[2] ~= s.numbers[3])
+        local seen = {}
+        for i = 1, 3 do
+            seen[s.multipliers[i]] = true
+        end
+        check(seen[1] and seen[2] and seen[10])
+        local found = false
+        for _, p in ipairs({ { 1, 2, 3 }, { 1, 3, 2 }, { 2, 1, 3 }, { 2, 3, 1 }, { 3, 1, 2 }, { 3, 2, 1 } }) do
+            local sum = 0
+            for i = 1, 3 do
+                sum = sum + s.numbers[i] * s.multipliers[p[i]]
+            end
+            found = found or sum == s.target
+        end
+        check(found)
+    end
+end)
+
+test('voltage: wiring, preview total, unplug and the right answer', function()
+    local s = Voltage.new({})
+    s.numbers, s.multipliers, s.target = { 3, 5, 7 }, { 1, 2, 10 }, 3 * 10 + 5 * 1 + 7 * 2
+    check(Voltage.total(s, 1, 3) == 30 and Voltage.total(s) == 0)
+    check(Voltage.link(s, 1, 1) == 'linked')
+    check(Voltage.link(s, 2, 1) == nil, 'a multiplier takes one wire')
+    check(Voltage.unlink(s) == 1 and next(s.links) == nil)
+    check(Voltage.link(s, 1, 3) == 'linked' and Voltage.link(s, 2, 1) == 'linked')
+    check(Voltage.link(s, 3, 2) == 'correct')
+end)
+
+test('voltage: a wrong total redraws without lives, fails with them', function()
+    local s = Voltage.new({})
+    s.numbers, s.multipliers, s.target = { 1, 2, 3 }, { 1, 2, 10 }, 999
+    Voltage.link(s, 1, 1)
+    Voltage.link(s, 2, 2)
+    check(Voltage.link(s, 3, 3) == 'wrong')
+    local l = Voltage.new({ lives = 1 })
+    l.numbers, l.multipliers, l.target = { 1, 2, 3 }, { 1, 2, 10 }, 999
+    Voltage.link(l, 1, 1)
+    Voltage.link(l, 2, 2)
+    check(Voltage.link(l, 3, 3) == 'failed')
+end)
+
+test('voltage: wire routes start left, end right and only turn at right angles', function()
+    for _, from in ipairs(Voltage.GRID_ROWS) do
+        for _, to in ipairs(Voltage.GRID_ROWS) do
+            for wire = 1, 3 do
+                local p = Voltage.path(from, to, wire)
+                check(p[1][1] == 0 and p[1][2] == from and p[#p][1] == Voltage.LAST_COLUMN and p[#p][2] == to)
+                for i = 2, #p do
+                    check(p[i][1] == p[i - 1][1] or p[i][2] == p[i - 1][2])
+                    check(p[i][2] >= 0 and p[i][2] <= 10 and p[i][1] >= p[i - 1][1])
+                end
+            end
+        end
+    end
+    check(#Voltage.path(5, 5, 1) == 2 and #Voltage.path(1, 5, 1) == 4 and #Voltage.path(9, 1, 2) == 6)
+end)
+
+test('voltage: the countdown ends the game', function()
+    local s = Voltage.new({ seconds = 10 })
+    check(until_(Voltage.step, s, 1000) == 'timeout' and Voltage.remaining(s) == 0)
 end)
 
 print(('%d passed, %d failed'):format(passed, failed))

@@ -154,7 +154,7 @@ end
 ---Called only while a minigame is on screen: nothing runs at rest.
 ---@param keep? integer[] controls that stay enabled (look around...)
 function Util.frame(keep)
-    Wait(0)
+    Wait(0) -- frame: only while a minigame is on screen
     DisableAllControlActions(PLAYER)
     DisableAllControlActions(FRONTEND)
     EnableControlAction(PLAYER, PUSH_TO_TALK, true)

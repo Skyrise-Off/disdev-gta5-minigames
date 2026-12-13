@@ -45,6 +45,32 @@ MG.Config = {
             normal = { locks = 3, tolerance = 3.6, holdMs = 500 },
             hard = { locks = 3, tolerance = 1.8, holdMs = 700, seconds = 60 },
         },
+        -- Casino fingerprint clone: the game's default tuning is 240 s, a scramble every 110 s, 6 lives, 5 % chance that
+        -- a scramble clears the selection; its hardest is 120 s / 40 s / 3 lives / 40 %. Prints (1-4) are set by the
+        -- mission in the game: 2 / 3 / 4 are DisDev choices.
+        fingerprint = {
+            easy = { prints = 2, seconds = 300, scramble = 110, lives = 6, resetChance = 0 },
+            normal = { prints = 3, seconds = 240, scramble = 110, lives = 6, resetChance = 5 },
+            hard = { prints = 4, seconds = 120, scramble = 40, lives = 3, resetChance = 40 },
+        },
+        -- Cayo Perico fingerprint scanner (style 'island'): the game uses 300 s and a scramble every 90 s, no lives
+        fingerprint_island = {
+            easy = { prints = 2, seconds = 300, scramble = 120 },
+            normal = { prints = 3, seconds = 300, scramble = 90 },
+            hard = { prints = 4, seconds = 180, scramble = 60 },
+        },
+        -- Casino keypad: same tuning table as the fingerprint clone in the game; stages = digits of the door code (1-4)
+        keypad = {
+            easy = { stages = 2, seconds = 300, scramble = 110, lives = 6, resetChance = 0 },
+            normal = { stages = 3, seconds = 240, scramble = 110, lives = 6, resetChance = 5 },
+            hard = { stages = 4, seconds = 120, scramble = 40, lives = 3, resetChance = 40 },
+        },
+        -- Cayo Perico voltage: the game gives 120 s and unlimited tries; lives (wrong totals allowed) is a DisDev extra
+        voltage = {
+            easy = { seconds = 180 },
+            normal = { seconds = 120 },
+            hard = { seconds = 90, lives = 3 },
+        },
     },
 
     -- Words for the BruteForce: 8 letters, one per column of the movie
@@ -85,5 +111,10 @@ MG.Config = {
         hintSpeed = 'Speed',
         hintPush = 'Push',
         hintTurn = 'Turn the dial',
+        hintSelect = 'Select',
+        hintCheck = 'Check',
+        hintMove = 'Move',
+        hintChange = 'Change',
+        hintUnplug = 'Unplug',
     },
 }

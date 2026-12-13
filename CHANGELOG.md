@@ -6,6 +6,17 @@ a new minigame or option makes a minor release (1.1.0…), a fix a patch release
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-13
+
+### Added
+
+- `Fingerprint` export: the fingerprint clone of The Diamond Casino Heist (default, build 2060+) and, with `style = 'island'`, the fingerprint scanner of The Cayo Perico Heist (build 2189+). Options `prints`, `lives`, `seconds`, `scramble`, `resetChance`, `movies`.
+- `Keypad` export: the door keypad hack of The Diamond Casino Heist (build 2060+). Options `stages`, `lives`, `seconds`, `scramble`, `resetChance`, `movies`.
+- `Voltage` export: the voltage hack of The Cayo Perico Heist (build 2189+). Options `seconds`, `lives` (optional), `movies`.
+- The three are drawn with the game's own textures, sounds and movies, loaded by name; their rules are rewritten from the game's scripts (build 3889). Not tested in game yet.
+- A style can have its own difficulty presets (`MG.Config.presets.fingerprint_island`).
+- Tests of the new rules (`lua tests/run.lua`).
+
 ## [2.1.0] - 2026-12-13
 
 ### Added

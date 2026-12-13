@@ -2,7 +2,7 @@
 
 # DisDev GTA5 Minigames
 
-[![Minigames](https://img.shields.io/badge/minigames-5%20%2B%203%20styles-7C3AED?style=for-the-badge)](#minigames)
+[![Minigames](https://img.shields.io/badge/minigames-8%20%2B%205%20styles-7C3AED?style=for-the-badge)](#minigames)
 [![License](https://img.shields.io/badge/license-MIT-7C3AED?style=for-the-badge)](LICENSE)
 [![Standalone](https://img.shields.io/badge/framework-standalone-7C3AED?style=for-the-badge)](#quick-start)
 [![Discord](https://img.shields.io/badge/Discord-join%20us-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/DrSNm7w7tP)
@@ -29,7 +29,7 @@
 
 The hacking computer, the drill, the safe dial: the screens you know from the story and GTA Online heists, wrapped in one standalone resource with a simple API.
 
-- **The real thing.** The game's scaleform movies (`HACKING_PC`, `DRILLING`, `VAULT_DRILL`, `VAULT_LASER`) and textures (`hackingNG`, `MPSafeCracking`), with the game's sounds, props, particles and animations.
+- **The real thing.** The game's scaleform movies (`HACKING_PC`, `DRILLING`, `VAULT_DRILL`, `VAULT_LASER`) and textures (`hackingNG`, `MPSafeCracking`, `MPFClone_*`, `MPOrderUnlock`, `MPIsland_Voltage`), with the game's sounds, props, particles and animations.
 - **One call.** `local success = exports['disdev-gta5-minigames']:BruteForce()`: waits and returns, or calls you back.
 - **Difficulty in one word.** `'easy'`, `'normal'`, `'hard'`; `normal` uses the game's own values where they are known. Every value can be overridden.
 - **Standalone.** No framework, no ox_lib, no NUI. ESX, QBCore, Qbox, vRP or your own: it does not care.
@@ -65,10 +65,14 @@ Want to try them first? Add `setr disdev_gta5_minigames_demo true` to `server.cf
 | [Drilling: Fleeca](docs/minigames/drilling.md) | `Drilling` `style = 'fleeca'` | The Fleeca Job | Tested in game |
 | [Drilling: vault, laser](docs/minigames/drilling.md) | `Drilling` `style = 'vault'` / `'laser'` | The Diamond Casino Heist (build 2060+) | Tested in game |
 | [Safe cracking](docs/minigames/safe-crack.md) | `SafeCrack` | Biker work, casino heist, Tuners robberies | Tested in game |
+| [Fingerprint: casino](docs/minigames/fingerprint.md) | `Fingerprint` | The Diamond Casino Heist (build 2060+) | Not tested in game yet |
+| [Fingerprint: island](docs/minigames/fingerprint.md) | `Fingerprint` `style = 'island'` | The Cayo Perico Heist (build 2189+) | Not tested in game yet |
+| [Keypad](docs/minigames/keypad.md) | `Keypad` | The Diamond Casino Heist (build 2060+) | Not tested in game yet |
+| [Voltage](docs/minigames/voltage.md) | `Voltage` | The Cayo Perico Heist (build 2189+) | Not tested in game yet |
 
-**Tested in game**: every minigame was played on FiveM with game build 3889. [Tell us](https://github.com/Skyrise-Off/disdev-gta5-minigames/issues/new/choose) if one misbehaves on another build.
+**Tested in game**: played on FiveM with game build 3889. **Not tested in game yet**: written from the game's scripts (build 3889), tests of the rules pass, not yet played in game. [Tell us](https://github.com/Skyrise-Off/disdev-gta5-minigames/issues/new/choose) if one misbehaves on another build.
 
-**Planned** (sprite-based screens that need their full logic rewritten): fingerprint clone, keypad order, voltage, circuit snake, hotwire, and the two 2024 hacks. What we already know about each is in [docs/planned.md](docs/planned.md), along with the moments GTA V plays as animations only (thermite, keycard, lockpick): there is no lockpicking screen in the game.
+**Planned** (sprite-based screens that need their full logic rewritten): circuit snake, hotwire, and the two 2024 hacks. What we already know about each is in [docs/planned.md](docs/planned.md), along with the moments GTA V plays as animations only (thermite, keycard, lockpick): there is no lockpicking screen in the game.
 
 ## Examples
 

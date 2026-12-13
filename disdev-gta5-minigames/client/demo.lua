@@ -3,7 +3,7 @@
 -- MIT License - see LICENSE. Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.
 
 -- Test command, OFF by default. Turn it on in server.cfg with:  setr disdev_gta5_minigames_demo true
---   /minigame <name> [easy|normal|hard] [style]     e.g. /minigame drilling hard laser
+--   /minigame <name> [easy|normal|hard] [style]     e.g. /minigame drilling hard laser, /minigame fingerprint normal island
 -- Nothing is registered when the convar is off.
 
 if GetConvar('disdev_gta5_minigames_demo', 'false') ~= 'true' then

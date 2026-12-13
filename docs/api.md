@@ -23,7 +23,10 @@ end)
 | `DataCrack(opts?, cb?)` | hackingNG download hack | [data-crack.md](minigames/data-crack.md) |
 | `Drilling(opts?, cb?)` | Fleeca drill, casino vault drill and laser drill | [drilling.md](minigames/drilling.md) |
 | `SafeCrack(opts?, cb?)` | Dial safe | [safe-crack.md](minigames/safe-crack.md) |
-| `Play(name, opts?, cb?)` | Any of them by name: `'bruteforce'`, `'hackconnect'`, `'datacrack'`, `'drilling'`, `'safecrack'` | |
+| `Fingerprint(opts?, cb?)` | Casino fingerprint clone, Cayo Perico fingerprint scanner (2.2.0) | [fingerprint.md](minigames/fingerprint.md) |
+| `Keypad(opts?, cb?)` | Casino door keypad hack (2.2.0) | [keypad.md](minigames/keypad.md) |
+| `Voltage(opts?, cb?)` | Cayo Perico voltage hack (2.2.0) | [voltage.md](minigames/voltage.md) |
+| `Play(name, opts?, cb?)` | Any of them by name: `'bruteforce'`, `'hackconnect'`, `'datacrack'`, `'drilling'`, `'safecrack'`, `'fingerprint'`, `'keypad'`, `'voltage'` | |
 
 ### Results
 
@@ -66,6 +69,9 @@ What counts as the first input:
 | DataCrack | The first lock press |
 | Drilling | The first spin or push of the drill |
 | SafeCrack | The first turn of the dial |
+| Fingerprint | The first move of the cursor, selection or turn of a slice |
+| Keypad | The first move or dot entered |
+| Voltage | The first move or wire taken |
 
 `onStart(name)` is called once at that moment, in its own thread: it may wait or call the server without slowing the minigame, and an error in it is printed in the F8 console without stopping the game.
 
@@ -76,7 +82,7 @@ What counts as the first input:
 | `difficulty` | `'easy'`, `'normal'` (default) or `'hard'`: a preset, see each page |
 | any preset value | Overrides the preset: `{ difficulty = 'hard', lives = 4 }` |
 | `texts` | Overrides texts shown on screen: `{ texts = { granted = 'ACCÈS AUTORISÉ' } }` (keys in `client/core/config.lua`) |
-| `hints` | `true` (default): the minigame's own key hints (only Drilling has some). `'cancel'`: only the cancel key hint, bottom right, on every minigame. `false`: no key hint at all |
+| `hints` | `true` (default): the minigame's own key hints (Drilling, Fingerprint, Keypad and Voltage have some). `'cancel'`: only the cancel key hint, bottom right, on every minigame. `false`: no key hint at all |
 | `cancelKey` | A control index, or a list of them, that also cancels (result `'cancelled'`), for example `73` (X). The minigame's own quit keys keep working. Default: none. The cancel key hint shows the first one |
 | `onStart` | `function(name)` called once on the player's first input that plays, see [Started or closed before starting](#started-or-closed-before-starting) |
 
@@ -113,4 +119,4 @@ Nothing runs while no minigame is on screen (no thread, no loop: 0.00 ms). While
 
 ## Test command
 
-Off by default. Add `setr disdev_gta5_minigames_demo true` to `server.cfg`, restart, then type `/minigame <name> [easy|normal|hard] [style]`, for example `/minigame drilling hard laser`.
+Off by default. Add `setr disdev_gta5_minigames_demo true` to `server.cfg`, restart, then type `/minigame <name> [easy|normal|hard] [style]`, for example `/minigame drilling hard laser` or `/minigame fingerprint normal island`.

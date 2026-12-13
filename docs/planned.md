@@ -2,55 +2,15 @@
 
 These minigames exist in GTA V / GTA Online but are **not implemented yet**. They are not scaleform movies: the game draws them sprite by sprite from texture dictionaries and runs their logic in its mission scripts, so a faithful version means rewriting that logic and placing every sprite as the game does. We would rather ship nothing than a look-alike: each one below lists what is already known, and what is missing before it can be written.
 
+The fingerprint clone, the keypad and the voltage hack left this list in 2.2.0 ([fingerprint](minigames/fingerprint.md), [keypad](minigames/keypad.md), [voltage](minigames/voltage.md)).
+
 Every name below was read in the public decompiled scripts or in a game data dump (see [research.md](research.md)). Nothing here is shipped: the textures and sounds would be loaded by name from the player's own game.
 
 | Minigame | Where | Technique | Game build | Status |
 |---|---|---|---|---|
-| [Fingerprint clone](#fingerprint-clone) | The Diamond Casino Heist, The Cayo Perico Heist | sprites | 2060 | planned |
-| [Keypad order](#keypad-order) | The Diamond Casino Heist | sprites | 2060 | planned |
-| [Voltage](#voltage) | The Cayo Perico Heist | sprites | 2189 | planned |
 | [Circuit (snake)](#circuit-snake) | GTA Online heists | sprites | 1604 (FiveM default) | planned |
 | [Hotwire](#hotwire) | GTA Online (`am_mp_hotwire`) | sprites | to confirm | planned |
 | [Circuit board, password](#circuit-board-and-password-agents-of-sabotage) | Agents of Sabotage (2024) | script-drawn | 3407 | planned |
-
-## Fingerprint clone
-
-The player picks, in a grid of 8 pieces, the 4 that make up the target fingerprint before the scrambler ends; lives and a timer; 1 to 4 prints in a row.
-
-| Fact | Value | Source |
-|---|---|---|
-| Scripts | `fm_mission_controller`, `fm_mission_controller_2020`, `fm_content_island_heist` (`mphackinggame*`) | decompiled scripts |
-| Textures | `MPFClone_Common` (`background_layout` at 0.5, 0.5 drawn at 1264 × 940 px, `disc_A` / `disc_B` / `disc_C`, `selectorFrame`, `Decyphered_Selector`, `Disabled_Signal`, `comp_blank`), `mpfclone_decor`, `mpfclone_print0` to `3`, `mphackinggamebg`, `mphackinggame`, `mphackinggamewin*`, `mphackinggameoverlay*` | `fm_mission_controller`; research of 05/12/2026 |
-| Sounds | set `DLC_H3_Cas_Finger_Minigame_Sounds`; audio scene `DLC_H3_Fingerprint_Hack_Scene` | `fm_mission_controller` |
-| Animations | `anim_heist@hs3f@ig1_hack_keypad@male@` / `@female@`: `action`, `hack_loop`, `hack_loop_var_01`/`_02`, `success_react_exit_var_01`/`_02`, `fail_react`, `fail_react_quick`, `reattempt`, `exit`, `wait_idle` (+ `_ch_prop_ch_usb_drive01x` and `_prop_phone_ing` for the device) | dump + scripts |
-
-Missing: the grid layout (sprite positions are in pixels, converted by a helper we have not traced yet), the scrambler timing and the controls mapping.
-
-## Keypad order
-
-A pattern lights up on the keypad among decoys; the player enters it in order, 5 stages.
-
-| Fact | Value |
-|---|---|
-| Scripts | `fm_mission_controller`, `fm_mission_controller_2020` |
-| Textures | `mporderunlock` (`Disabled_Digit`, `Keypad_Feedback_Box`, keypad digits; feedback row at x = 0.777 + 0.067 × i, y = 0.773, 64 × 64 px), `mporderunlock_decor` |
-| Sounds | audio scene `DLC_H3_Door_Hack_Scene`; the scripts also request the bank `DLC_HEIST3/Door_Hacking` (link to this game to confirm) |
-| Animations | same keypad clips as the fingerprint clone (`anim_heist@hs3f@ig1_hack_keypad@...`) |
-
-Missing: the keypad grid positions (`func` that maps a digit to x / y), the pattern generation and timings.
-
-## Voltage
-
-Link each number on the left to a multiplier on the right to reach the target voltage; links are final; timer.
-
-| Fact | Value |
-|---|---|
-| Scripts | `fm_content_island_heist`, `fm_mission_controller_2020` |
-| Textures | `mpisland_voltage`, `mpisland_voltage_bg` (names from FiveM projects, to confirm in the scripts) |
-| Sounds | set `DLC_H4_Voltage_Minigame_Sounds`; audio scene `DLC_H4_Voltage_Hack_Scene` |
-| Animations | `anim@scripted@cayo@ig1_hack_radar@male@` (radar), others to trace |
-
-Missing: the whole logic and layout. Existing FiveM versions redistribute the game's `.ytd` and audio files: we will not.
 
 ## Circuit (snake)
 
@@ -58,11 +18,13 @@ Steer a line through a circuit board to the exit without touching the walls.
 
 | Fact | Value |
 |---|---|
-| Scripts | `fm_mission_controller` |
-| Textures | `MPCircuitHack`, `MPCircuitHack2`, `MPCircuitHack3` (+ `TimerBars`) |
+| Scripts | `fm_mission_controller`, `fm_mission_controller_2020`, `fm_content_island_heist` |
+| Textures | `MPCircuitHack`, `MPCircuitHack2`, `MPCircuitHack3` (+ `TimerBars`); levels `CBLevel1` to `CBLevel6` |
+| Audio | scene `DLC_HEISTS_SNAKE_HACKING_SCENE` |
+| Walls | the wall rectangles of the 6 levels are data in `fm_content_island_heist` (build 3889); the head moves at a constant speed and a wall hit is a box test |
 | Sounds | set `DLC_HEIST_HACKING_SNAKE_SOUNDS`: `Start`, `Trail_Custom`, `Turn`, `Goal`, `Crash`, `Success`, `Failure`, `Background`, `Beep_Red`, `Beep_Green`, `Click`, `Power_Down`; bank `DLC_MPHEIST/HEIST_HACK_SNAKE` |
 
-Missing: the board layouts (walls are data in the script) and the movement rules. We have not confirmed which heist mission plays it.
+Missing: the drawing (head, trail, start and goal), the lives (`Light` sprites) and the flow with the `HACKING_MESSAGE` movie. Next in line.
 
 ## Hotwire
 

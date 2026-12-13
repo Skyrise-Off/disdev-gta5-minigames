@@ -33,13 +33,16 @@ function MG.register(name, def)
     MG.games[name] = def
 end
 
----The preset of the difficulty, then every value given by the caller on top.
+---The preset of the difficulty, then every value given by the caller on top. A style with its own presets
+---(MG.Config.presets[name .. '_' .. style], e.g. fingerprint_island) uses them instead of the minigame's.
 ---@param name string
 ---@param opts table?
 ---@return table
 local function settings(name, opts)
     opts = type(opts) == 'table' and opts or {}
-    local presets = MG.Config.presets[name] or {}
+    local presets = opts.style and MG.Config.presets[name .. '_' .. tostring(opts.style)]
+        or MG.Config.presets[name]
+        or {}
     local level = presets[opts.difficulty] and opts.difficulty or MG.Config.defaultDifficulty
     local out = {}
     for k, v in pairs(presets[level] or {}) do
@@ -92,7 +95,7 @@ function MG.start(session)
         return
     end
     CreateThread(function()
-        local ok, err = pcall(cb, session.name)
+        local ok, err = pcall(cb --[[@as function]], session.name)
         if not ok then
             print(('^3[disdev-gta5-minigames] onStart of %s failed: %s^7'):format(session.name, tostring(err)))
         end

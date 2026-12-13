@@ -53,6 +53,18 @@ exports('SafeCrack', function(opts, cb)
     return run('safecrack', opts, cb)
 end)
 
+exports('Fingerprint', function(opts, cb)
+    return run('fingerprint', opts, cb)
+end)
+
+exports('Keypad', function(opts, cb)
+    return run('keypad', opts, cb)
+end)
+
+exports('Voltage', function(opts, cb)
+    return run('voltage', opts, cb)
+end)
+
 ---Stops the minigame on screen (its result is 'cancelled').
 exports('Cancel', function()
     MG.cancel()
