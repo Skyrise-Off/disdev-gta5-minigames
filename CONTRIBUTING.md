@@ -2,8 +2,8 @@
 
 Thanks for helping. Small and focused changes are the easiest to accept.
 
-- **Bug:** [report a problem](https://github.com/Skyrise-Off/gta-minigames/issues/new?template=report-problem.yml).
-- **Tested an experimental minigame?** [Tell us how it went](https://github.com/Skyrise-Off/gta-minigames/issues/new?template=in-game-check.yml), even when it works: it is how they leave the experimental status.
+- **Bug:** [report a problem](https://github.com/Skyrise-Off/gta5-minigames/issues/new?template=report-problem.yml).
+- **Tested an experimental minigame?** [Tell us how it went](https://github.com/Skyrise-Off/gta5-minigames/issues/new?template=in-game-check.yml), even when it works: it is how they leave the experimental status.
 - **Question:** open a ticket on our [Discord](https://discord.gg/DrSNm7w7tP).
 
 ## Rules for code

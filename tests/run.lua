@@ -1,5 +1,5 @@
 -- DisDev Minigames - GTA V minigames for FiveM scripts
--- By DisDev - Discord: https://discord.gg/DrSNm7w7tP - https://github.com/Skyrise-Off/gta-minigames
+-- By DisDev - Discord: https://discord.gg/DrSNm7w7tP - https://github.com/Skyrise-Off/gta5-minigames
 -- MIT License - see LICENSE. Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.
 
 -- Tests of the game rules (shared/rules/*.lua), which use no native. Run from the repository root with Lua 5.4:

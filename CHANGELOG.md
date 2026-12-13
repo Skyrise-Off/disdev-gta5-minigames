@@ -20,5 +20,5 @@ a new minigame or option makes a minor release (1.1.0…), a fix a patch release
 - Documentation: API, one page per minigame (missions, animations, how the movie is driven), planned minigames, research and sources.
 - Tests of the game rules (`lua tests/run.lua`).
 
-[Unreleased]: https://github.com/Skyrise-Off/gta-minigames/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/Skyrise-Off/gta-minigames/releases/tag/v1.0.0
+[Unreleased]: https://github.com/Skyrise-Off/gta5-minigames/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/Skyrise-Off/gta5-minigames/releases/tag/v1.0.0
