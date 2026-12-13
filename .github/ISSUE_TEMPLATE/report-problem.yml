@@ -1,0 +1,31 @@
+name: Report a problem
+description: A minigame does not open, behaves wrongly or errors.
+labels: [bug]
+body:
+  - type: dropdown
+    id: minigame
+    attributes:
+      label: Minigame
+      options: [BruteForce, HackConnect, DataCrack, Drilling (fleeca), Drilling (vault), Drilling (laser), SafeCrack, Other]
+    validations:
+      required: true
+  - type: input
+    id: build
+    attributes:
+      label: Game build
+      description: The value of sv_enforceGameBuild (or "default").
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what you saw. The call you made (options) helps.
+    validations:
+      required: true
+  - type: textarea
+    id: console
+    attributes:
+      label: F8 console
+      description: Any error printed by disdev_minigames.
+      render: text

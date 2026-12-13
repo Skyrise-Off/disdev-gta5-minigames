@@ -1,0 +1,29 @@
+name: In-game check of an experimental minigame
+description: You played an experimental minigame: tell us whether it matches the game.
+labels: [in-game check]
+body:
+  - type: dropdown
+    id: minigame
+    attributes:
+      label: Minigame
+      options: [HackConnect, DataCrack, Drilling (vault), Drilling (laser), SafeCrack]
+    validations:
+      required: true
+  - type: input
+    id: build
+    attributes:
+      label: Game build
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options: [Works like in the game, Works with differences, Does not work]
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Differences seen, keyboard or controller, screenshots or a short video.
