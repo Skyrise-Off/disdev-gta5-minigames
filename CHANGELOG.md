@@ -38,6 +38,7 @@ a new minigame or option makes a minor release (1.1.0…), a fix a patch release
 - Tests of the game rules (`lua tests/run.lua`).
 - Every minigame tested in game on FiveM, game build 3889.
 
-[Unreleased]: https://github.com/Skyrise-Off/disdev-gta5-minigames/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/Skyrise-Off/disdev-gta5-minigames/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/Skyrise-Off/disdev-gta5-minigames/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/Skyrise-Off/disdev-gta5-minigames/compare/v1.0.0...v2.0.0
 [1.0.0]: https://github.com/Skyrise-Off/disdev-gta5-minigames/releases/tag/v1.0.0
