@@ -4,7 +4,7 @@ Checked on 13/12/2026. Facts only: names of movies, methods, textures, sounds, a
 
 ## Method
 
-1. **The game's scripts.** The public decompiled scripts ([Sainan/GTA-V-Decompiled-Scripts](https://github.com/Sainan/GTA-V-Decompiled-Scripts), branch `senpai`) were searched for every minigame asset: `HACKING_PC`, `DRILLING`, `VAULT_DRILL`, `VAULT_LASER`, `hackingNG`, `MPSafeCracking`, `MPFClone_Common`, `mporderunlock`, `MPCircuitHack`, `MPHotwire`, the sound sets and the animation dictionaries. Scripts read: the story heists (`agency_heist3a/3b`, `jewelry_heist`, `docks_heista/b`, `rural_bank_heist`, `finale_heist2a/2b` and their setups and preps), `fm_mission_controller`, `fm_mission_controller_2020`, `fm_content_island_heist`, `gb_casino_heist`, `fm_content_tuner_robbery`, `gb_biker_safecracker`, `am_mp_hotwire`, `circuitblockhack`, `word_hack`.
+1. **The game's scripts.** The public decompiled scripts ([calamity-inc/GTA-V-Decompiled-Scripts](https://github.com/calamity-inc/GTA-V-Decompiled-Scripts), branch `senpai`) were searched for every minigame asset: `HACKING_PC`, `DRILLING`, `VAULT_DRILL`, `VAULT_LASER`, `hackingNG`, `MPSafeCracking`, `MPFClone_Common`, `mporderunlock`, `MPCircuitHack`, `MPHotwire`, the sound sets and the animation dictionaries. Scripts read: the story heists (`agency_heist3a/3b`, `jewelry_heist`, `docks_heista/b`, `rural_bank_heist`, `finale_heist2a/2b` and their setups and preps), `fm_mission_controller`, `fm_mission_controller_2020`, `fm_content_island_heist`, `gb_casino_heist`, `fm_content_tuner_robbery`, `gb_biker_safecracker`, `am_mp_hotwire`, `circuitblockhack`, `word_hack`.
 2. **Game data dumps.** Animation dictionaries and clips, sound names and audio banks were checked in the [GTA V data dumps](https://github.com/DurtyFree/gta-v-data-dumps) (build 3717).
 3. **Natives.** Every native used was checked in the FiveM native reference.
 4. **Existing FiveM projects.** Read to learn what works in FiveM and to avoid duplicating; their licences decide what may be reused.
@@ -29,7 +29,7 @@ Of the story heists only The Bureau Raid has a minigame: `jewelry_heist`, `docks
 | Project | What it does | Licence | Use here |
 |---|---|---|---|
 | [VHall1/pd-safe](https://github.com/VHall1/pd-safe) | Dial safe with the game's `MPSafeCracking` textures and `SAFE_CRACK_SOUNDSET` | MIT | Read: confirms the textures and sounds load in FiveM. No code reused |
-| [DanielFromMars/Hacking_PC](https://github.com/DanielFromMars/Hacking_PC) ([forum](https://forum.cfx.re/t/release-hacking-pc-scaleform/831421)) | BruteForce on `HACKING_PC` | none | Read only |
+| [rosenqvist/Hacking_PC](https://github.com/rosenqvist/Hacking_PC) ([forum](https://forum.cfx.re/t/release-hacking-pc-scaleform/831421)) | BruteForce on `HACKING_PC` | none | Read only |
 | [utkuali/datacrack](https://github.com/utkuali/datacrack) | Data crack on `hackingNG` | GPL-3.0 | Read only (incompatible with MIT reuse) |
 | [utkuali/Finger-Print-Hacking-Game](https://github.com/utkuali/Finger-Print-Hacking-Game) | Casino fingerprint | « Utk Open License », non-commercial; ships recordings of the game | Read only |
 | [meta-hub/fivem-drilling](https://github.com/meta-hub/fivem-drilling) | `DRILLING` | GPL-3.0 | Read only |

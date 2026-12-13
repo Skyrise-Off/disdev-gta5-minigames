@@ -10,7 +10,7 @@
 
 [![Release](https://img.shields.io/github/v/release/Skyrise-Off/disdev-gta5-minigames?style=flat-square&labelColor=23252f&color=7c3aed)](https://github.com/Skyrise-Off/disdev-gta5-minigames/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Skyrise-Off/disdev-gta5-minigames/total?style=flat-square&labelColor=23252f&color=7c3aed)](https://github.com/Skyrise-Off/disdev-gta5-minigames/releases)
-[![Stars](https://img.shields.io/github/stars/Skyrise-Off/disdev-gta5-minigames?style=flat-square&labelColor=23252f&color=7c3aed)](https://github.com/Skyrise-Off/disdev-gta5-minigames/stargazers)
+[![Stars](https://img.shields.io/github/stars/Skyrise-Off/disdev-gta5-minigames?style=flat-square&labelColor=23252f&color=7c3aed)](https://github.com/Skyrise-Off/disdev-gta5-minigames)
 [![Forks](https://img.shields.io/github/forks/Skyrise-Off/disdev-gta5-minigames?style=flat-square&labelColor=23252f&color=7c3aed)](https://github.com/Skyrise-Off/disdev-gta5-minigames/forks)
 [![Last commit](https://img.shields.io/github/last-commit/Skyrise-Off/disdev-gta5-minigames?style=flat-square&labelColor=23252f&color=7c3aed)](https://github.com/Skyrise-Off/disdev-gta5-minigames/commits/main)
 [![Open issues](https://img.shields.io/github/issues/Skyrise-Off/disdev-gta5-minigames?style=flat-square&labelColor=23252f&color=7c3aed)](https://github.com/Skyrise-Off/disdev-gta5-minigames/issues)
