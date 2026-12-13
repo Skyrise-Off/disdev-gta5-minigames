@@ -277,7 +277,7 @@ local function play(s, opts, session, help)
             end
             DrawScaleformMovieFullscreen(help, 255, 255, 255, 255, 0)
         end
-        Util.cancelHelp(session)
+        Util.drawHints(session)
     end
     return 'cancelled'
 end

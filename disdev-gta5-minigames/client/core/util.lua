@@ -150,8 +150,9 @@ function Util.stopSound(id)
     end
 end
 
----One frame of a minigame: waits for the next frame, disables every control (push to talk stays) and hides the HUD.
----Called only while a minigame is on screen: nothing runs at rest.
+---One frame of a minigame: waits for the next frame, disables every control (push to talk stays) and hides the HUD
+---unless the call keeps it (option hideHud, client/core/hud.lua). Called only while a minigame is on screen: nothing
+---runs at rest.
 ---@param keep? integer[] controls that stay enabled (look around...)
 function Util.frame(keep)
     Wait(0) -- frame: only while a minigame is on screen
@@ -163,7 +164,7 @@ function Util.frame(keep)
             EnableControlAction(PLAYER, keep[i], true)
         end
     end
-    if MG.Config.hideHud then
+    if MG.Hud.hideThisFrame then
         HideHudAndRadarThisFrame()
     end
 end
@@ -193,17 +194,21 @@ function Util.quit(session, controls)
     return Util.anyPressed(controls) or Util.anyPressed(session.cancelKeys)
 end
 
----Draws the cancel key hint when the caller asked for it (hints = 'cancel'). Call it after drawing the screen.
+---Draws the key hints of the session, bottom right: the minigame's own (hints = true, def.hintSlots) or only the
+---cancel key (hints = 'cancel'). Redrawn when the player switches between keyboard and pad or the stage of the game
+---changes (session.hintStage). Call it after drawing the screen.
 ---@param session MGSession
-function Util.cancelHelp(session)
+function Util.drawHints(session)
     local help = session.help
     if not help then
         return
     end
     local keyboard = IsUsingKeyboard(PLAYER)
-    if keyboard ~= session.helpKeyboard then
-        session.helpKeyboard = keyboard
-        Util.hints(help, { { session.cancelHint, session.cancelText } })
+    local drawn = ('%s:%s'):format(keyboard and 'keyboard' or 'pad', tostring(session.hintStage))
+    if drawn ~= session.hintsDrawn then
+        session.hintsDrawn = drawn
+        local slots = session.hintSlots and session.hintSlots(session, keyboard)
+        Util.hints(help, slots or { { session.cancelHint, session.cancelText } })
     end
     DrawScaleformMovieFullscreen(help, 255, 255, 255, 255, 0)
 end

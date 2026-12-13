@@ -12,7 +12,7 @@ MG.Config = {
     defaultDifficulty = 'normal',
     loadTimeoutMs = 5000, -- a movie, texture or animation that does not load in time = result 'unavailable'
     outcomeMs = 2000, -- the « access granted / denied » screen stays this long
-    hideHud = true, -- hide the HUD and radar while a minigame is on screen
+    hideHud = true, -- default of the hideHud option: hide the HUD and radar on screen minigames (the drill keeps them)
 
     presets = {
         -- HACKING_PC « BruteForce »: The Bureau Raid uses 5 lives, a 60 s countdown and a column speed of 50 to 77
@@ -116,5 +116,6 @@ MG.Config = {
         hintMove = 'Move',
         hintChange = 'Change',
         hintUnplug = 'Unplug',
+        hintExit = 'Exit',
     },
 }

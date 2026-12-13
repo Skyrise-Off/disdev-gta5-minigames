@@ -130,7 +130,7 @@ local function crack(opts, session)
             end
         end
         draw(s, jitter, opts.texts)
-        Util.cancelHelp(session)
+        Util.drawHints(session)
     end
     return 'cancelled'
 end

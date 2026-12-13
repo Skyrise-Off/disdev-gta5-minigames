@@ -227,6 +227,27 @@ test('options: onStart takes a function or a callable reference only', function(
     check(Options.read({ onStart = fn, cancelKey = 73, hints = 'cancel' }).onStart == fn)
 end)
 
+test('options: hideHud is the caller choice, else nil (the minigame decides)', function()
+    check(Options.read({}).hideHud == nil)
+    check(Options.read({ hideHud = true }).hideHud == true)
+    check(Options.read({ hideHud = false }).hideHud == false)
+    check(Options.read({ hideHud = 'no' }).hideHud == nil and Options.read({ hideHud = 0 }).hideHud == nil)
+end)
+
+test('options: hidesHud hides on screen minigames, keeps it on the drill, the caller wins', function()
+    check(Options.hidesHud(nil, nil, true) == true, 'screen minigame hides by default')
+    check(Options.hidesHud(nil, true, true) == false, 'the drill keeps the HUD by default')
+    check(Options.hidesHud(true, true, true) == true, 'the caller can hide it on the drill')
+    check(Options.hidesHud(false, nil, true) == false, 'the caller can keep it on a screen')
+    check(Options.hidesHud(nil, nil, false) == false, 'MG.Config.hideHud = false keeps it everywhere')
+end)
+
+test('options: lockInventory is on unless the caller turns it off with false', function()
+    check(Options.read({}).lockInventory == true and Options.read(nil).lockInventory == true)
+    check(Options.read({ lockInventory = false }).lockInventory == false)
+    check(Options.read({ lockInventory = 'no' }).lockInventory == true)
+end)
+
 -- Common ---------------------------------------------------------------------------------------------------------
 test('common: permutation holds each value once', function()
     local p = Common.permutation(8, math.random)

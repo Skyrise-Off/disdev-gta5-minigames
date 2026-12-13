@@ -20,6 +20,7 @@ local success, result = exports['disdev-gta5-minigames']:Drilling({ style = 'fle
 | `animation` | `true` | The player holds the drill (prop, clip, sparks); `false` = screen only |
 | `texts` | English | `hintCancel`, `hintSpeed`, `hintPush` |
 | `hints` | `true` | Key hints bottom right: Cancel, Speed, Push. `'cancel'` = only the cancel key (X, or your `cancelKey`); `false` = none |
+| `hideHud` | `false` | The drill is played in the world: the HUD and radar stay unless you pass `hideHud = true` (2.3.0) |
 | `cancelKey` | none | Extra control (or list) that quits, result `cancelled`. X and Escape keep working |
 | `onStart` | none | Called once when the player first spins or pushes the drill (see [API: started](../api.md#started-or-closed-before-starting)) |
 

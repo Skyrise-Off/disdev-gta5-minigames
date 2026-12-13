@@ -15,7 +15,12 @@ RegisterCommand('minigame', function(_, args)
     local success, result, started = MG.play(name, { difficulty = args[2], style = args[3] })
     local outcome = success and 'success' or 'fail'
     print(('[disdev-gta5-minigames] %s: %s (%s, started: %s)'):format(name, outcome, result, started))
-    BeginTextCommandThefeedPost('STRING')
-    AddTextComponentSubstringPlayerName(('%s: %s'):format(name, result))
-    EndTextCommandThefeedPostTicker(false, false)
+    -- on screen through ox_lib when it runs (its own client event, resource/interface/client/notify.lua: no dependency,
+    -- nothing to load); without it, the F8 line above is the only answer
+    if GetResourceState('ox_lib') == 'started' then
+        TriggerEvent(
+            'ox_lib:notify',
+            { description = ('%s: %s'):format(name, result), type = success and 'success' or 'error' }
+        )
+    end
 end, false)

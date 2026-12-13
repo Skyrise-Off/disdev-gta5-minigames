@@ -5,10 +5,15 @@
 -- Runs one minigame at a time. Every game registers itself with MG.register(name, def):
 --   def.minBuild  oldest game build where it exists (GetGameBuildNumber)
 --   def.cancelHint  control shown by the cancel key hint (hints = 'cancel') when the caller gave no cancelKey
+--   def.hintSlots(session, keyboard) -> slots  optional: the minigame's key hints (hints = true) drawn by
+--                   Util.drawHints; session.hintStage (any value) redraws them when the stage of the game changes
+--   def.keepsHud  optional, true = the HUD stays by default (a minigame played in the world: the drill)
 --   def.play(opts, session) -> result  waits until the game is over; session.cancelled = true asks it to stop
 --   def.cleanup()  optional, frees everything (also called when the resource stops)
 -- A game reads its quit keys plus opts.cancelKey with Util.quit(session, keys), calls MG.start(session) on the
--- player's first input that plays, and Util.cancelHelp(session) after drawing its screen.
+-- player's first input that plays, and Util.drawHints(session) after drawing its screen.
+-- While a game is on screen the HUD and ox_inventory are put aside (client/core/hud.lua, options hideHud and
+-- lockInventory).
 -- Results: 'success', 'failed', 'timeout', 'cancelled', 'unavailable' (movie or build missing), 'busy', 'error'.
 
 MG = MG or {}
@@ -22,13 +27,16 @@ MG.games = {}
 ---@field cancelHint integer control shown by the cancel key hint
 ---@field cancelText string text of the cancel key hint
 ---@field onStart function|table|nil
----@field help integer? INSTRUCTIONAL_BUTTONS movie of the cancel key hint (hints = 'cancel')
----@field helpKeyboard boolean? input device the hint was drawn for
+---@field help integer? INSTRUCTIONAL_BUTTONS movie drawn by Util.drawHints (hints = 'cancel', or def.hintSlots)
+---@field hintSlots (fun(session: MGSession, keyboard: boolean): table)? the minigame's key hints (hints = true)
+---@field hintStage any the stage of the game the key hints depend on (def.hintSlots)
+---@field hintsDrawn string? input device and stage the key hints were drawn for
+---@field texts table texts of the call (MG.Config.texts + opts.texts)
 
 local current = nil ---@type MGSession?
 
 ---@param name string
----@param def { minBuild: integer, cancelHint: integer?, play: fun(opts: table, session: table): string, cleanup: fun()? }
+---@param def { minBuild: integer, cancelHint: integer?, hintSlots: function?, keepsHud: boolean?, play: fun(opts: table, session: table): string, cleanup: fun()? }
 function MG.register(name, def)
     MG.games[name] = def
 end
@@ -57,6 +65,7 @@ local function settings(name, opts)
     local shared = MG.Options.read(opts)
     out.cancelKey = nil
     out.hints, out.cancelKeys, out.onStart = shared.hints, shared.cancelKeys, shared.onStart
+    out.hideHud, out.lockInventory = shared.hideHud, shared.lockInventory
     local texts = {}
     for k, v in pairs(MG.Config.texts) do
         texts[k] = v
@@ -129,15 +138,19 @@ function MG.play(name, opts)
         cancelHint = set.cancelKeys[1] or def.cancelHint or MG.Util.ESCAPE,
         onStart = set.onStart,
         cancelText = set.texts.hintCancel,
+        hintSlots = set.hints == true and def.hintSlots or nil,
+        texts = set.texts,
     }
     current = session
-    if set.hints == 'cancel' then
+    if set.hints == 'cancel' or session.hintSlots then
         session.help = MG.Util.loadMovie(MG.Util.HELP)
     end
+    MG.Hud.begin(MG.Options.hidesHud(set.hideHud, def.keepsHud, MG.Config.hideHud), set.lockInventory)
     local ok, result = pcall(def.play, set, session)
     if def.cleanup then
         pcall(def.cleanup)
     end
+    MG.Hud.finish()
     if session.help then
         SetScaleformMovieAsNoLongerNeeded(session.help)
         session.help = nil
@@ -162,4 +175,5 @@ AddEventHandler('onResourceStop', function(resource)
             pcall(def.cleanup)
         end
     end
+    MG.Hud.finish()
 end)

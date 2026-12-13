@@ -7,6 +7,9 @@
 --   hints      true (default) = the minigame's own key hints, 'cancel' = only the cancel key, false = no key hint
 --   cancelKey  a control index (or a list of them) that also cancels; the minigame's own quit keys keep working
 --   onStart    function called once, on the player's first input that plays
+--   hideHud    true = hide the HUD, the radar and esx_hud while the minigame is on screen, false = keep them;
+--              nil (default) = the minigame's default (hidden on screen minigames, kept on the drill, played in the world)
+--   lockInventory  true (default) = ox_inventory can't be opened and its hotbar (Tab) and hotkeys are off meanwhile
 
 MG = MG or {}
 local Options = {}
@@ -54,14 +57,41 @@ function Options.callback(value)
     return nil
 end
 
+---A yes / no option: true or false as given, anything else = nil (the default decides).
+---@param value any
+---@return boolean?
+function Options.flag(value)
+    if value == true or value == false then
+        return value
+    end
+    return nil
+end
+
 ---Reads the shared options of a call.
 ---@param opts table?
----@return { hints: boolean|'cancel', cancelKeys: integer[], onStart: function|table|nil }
+---@return { hints: boolean|'cancel', cancelKeys: integer[], onStart: function|table|nil, hideHud: boolean?, lockInventory: boolean }
 function Options.read(opts)
     opts = type(opts) == 'table' and opts or {}
     return {
         hints = Options.hints(opts.hints),
         cancelKeys = Options.cancelKeys(opts.cancelKey),
         onStart = Options.callback(opts.onStart),
+        hideHud = Options.flag(opts.hideHud),
+        lockInventory = Options.flag(opts.lockInventory) ~= false,
     }
+end
+
+---Whether the HUD is hidden: the caller's choice, else the minigame's default, else the resource's.
+---@param asked boolean? hideHud of the call
+---@param keepsHud boolean? the minigame keeps the HUD by default (played in the world: the drill)
+---@param default boolean? MG.Config.hideHud
+---@return boolean
+function Options.hidesHud(asked, keepsHud, default)
+    if asked ~= nil then
+        return asked
+    end
+    if keepsHud then
+        return false
+    end
+    return default == true
 end

@@ -67,7 +67,7 @@ local function crack(handle, opts, session)
     while not session.cancelled do
         Util.frame()
         Pc.draw(handle)
-        Util.cancelHelp(session)
+        Util.drawHints(session)
         if Util.quit(session, Pc.QUIT) then
             Util.stopSound(countdown)
             return 'cancelled'
@@ -109,6 +109,7 @@ end
 MG.register('bruteforce', {
     minBuild = 0,
     cancelHint = Util.ESCAPE,
+    hintSlots = Pc.hintSlots, -- quit and select
     play = function(opts, session)
         local handle = Pc.open()
         if not handle then

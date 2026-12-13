@@ -297,7 +297,7 @@ local function playCasino(s, opts, session, help)
         slots[#slots + 1] = { 201, opts.texts.hintSelect }
         slots[#slots + 1] = { HINT_MOVE, opts.texts.hintMove }
         hints(help, hintState, ready and 'check' or 'pick', slots)
-        Util.cancelHelp(session)
+        Util.drawHints(session)
     end
     return 'cancelled'
 end
@@ -495,7 +495,7 @@ local function playIsland(s, opts, session, help)
             { { 190, 189 }, opts.texts.hintChange },
             { { 187, 188 }, opts.texts.hintMove },
         })
-        Util.cancelHelp(session)
+        Util.drawHints(session)
     end
     return 'cancelled'
 end

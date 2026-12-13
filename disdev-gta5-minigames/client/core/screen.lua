@@ -184,7 +184,7 @@ function Screen.movie(name, maxMs, session, quit, onFrame)
         if onFrame then
             onFrame(t)
         end
-        Util.cancelHelp(session)
+        Util.drawHints(session)
         local elapsed = GetGameTimer() - started
         if t >= 99.0 or elapsed >= maxMs or (t <= 0.0 and elapsed > 1000) then
             break

@@ -27,6 +27,28 @@ Pc.ANSWER = {
     LETTER_GOOD = 92,
 }
 
+-- key hints (hints = true): the game explains these keys in its help text while the computer is on screen
+-- (fm_content_island_heist, H_USE_PC6-9: select with Enter / the mouse button, quit with Escape)
+local SELECT_KEYBOARD, SELECT_PAD = 237, 201 -- left mouse button, A
+local MOVE_KEYBOARD = { 32, 33, 34, 35 } -- W, S, A, D (the arrows work too)
+local MOVE_PAD = { 172, 173, 174, 175 } -- d-pad
+
+---The key hints of the hacking computer: quit, select, and move on the HackConnect grid (session.hintStage = 'grid').
+---@param session MGSession
+---@param keyboard boolean
+---@return table slots
+function Pc.hintSlots(session, keyboard)
+    local texts = session.texts
+    local slots = {
+        { session.cancelHint, #session.cancelKeys > 0 and texts.hintCancel or texts.hintExit },
+        { keyboard and SELECT_KEYBOARD or SELECT_PAD, texts.hintSelect },
+    }
+    if session.hintStage == 'grid' then
+        slots[#slots + 1] = { keyboard and MOVE_KEYBOARD or MOVE_PAD, texts.hintMove }
+    end
+    return slots
+end
+
 ---Loads the movie. nil = not available.
 ---@return integer?
 function Pc.open()
@@ -100,7 +122,7 @@ function Pc.waitProgram(handle, session)
     while not session.cancelled do
         Util.frame()
         Pc.draw(handle)
-        Util.cancelHelp(session)
+        Util.drawHints(session)
         if Util.quit(session, Pc.QUIT) then
             return nil
         end

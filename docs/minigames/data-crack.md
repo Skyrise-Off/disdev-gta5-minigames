@@ -16,7 +16,7 @@ local success, result = exports['disdev-gta5-minigames']:DataCrack({ difficulty 
 | `speed` | 0.55 | Speed factor of every block (0.55 = the game) |
 | `seconds` | none | Optional time limit (the game has none) |
 | `misses` | none | Optional number of misses that fails the hack (the game has none) |
-| `hints` | `true` | This screen shows no key hint; `'cancel'` adds the cancel key bottom right (Escape, or your `cancelKey`); `false` = none |
+| `hints` | `true` | Key hints bottom right (2.3.0): Exit (Escape, or Cancel with your `cancelKey`) and Select. `'cancel'` = only the cancel key; `false` = none |
 | `cancelKey` | none | Extra control (or list) that quits, result `cancelled`: `73` = X. Escape and Backspace keep working |
 | `onStart` | none | Called once on the first lock press (see [API: started](../api.md#started-or-closed-before-starting)) |
 

@@ -117,7 +117,7 @@ local function crack(handle, opts, session)
             end
         end
         draw(s, GetGameTimer() < flashUntil)
-        Util.cancelHelp(session)
+        Util.drawHints(session)
     end
     return 'cancelled'
 end
@@ -125,6 +125,7 @@ end
 MG.register('datacrack', {
     minBuild = 0,
     cancelHint = Util.ESCAPE,
+    hintSlots = Pc.hintSlots, -- quit and select
     play = function(opts, session)
         local handle = Pc.open()
         if not handle or not Util.loadTextures(DICT) then

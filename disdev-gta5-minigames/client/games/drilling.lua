@@ -288,7 +288,7 @@ local function drill(movie, help, t, opts, session)
         if help then
             DrawScaleformMovieFullscreen(help, 255, 255, 255, 255, 0)
         end
-        Util.cancelHelp(session)
+        Util.drawHints(session)
         if event == 'won' then
             oneShot(t, st.pinSound)
             return 'success'
@@ -313,6 +313,7 @@ end
 MG.register('drilling', {
     minBuild = 0,
     cancelHint = QUIT,
+    keepsHud = true, -- played in the world with the drill in the hands: the HUD stays unless the call hides it
     play = function(opts, session)
         local st = STYLES[opts.style] or STYLES.fleeca
         if not Util.hasBuild(st.minBuild) then

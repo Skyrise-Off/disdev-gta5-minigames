@@ -67,6 +67,7 @@ local function connect(handle, opts, session)
     Util.invoke(handle, 'SET_LIVES', lives, lives)
     Util.invoke(handle, 'SET_SPEED', (tonumber(opts.speed) or 50) + 0.0)
     Util.invoke(handle, 'OPEN_APP', 0.0)
+    session.hintStage = 'grid' -- the key hints add Move
     local endsAt = GetGameTimer() + math.floor(opts.seconds * 1000)
     local clock, pending = { shown = -1 }, nil
     local mouse = { t = 0.0, x = 0.0, y = 0.0, n = 0 }
@@ -80,7 +81,7 @@ local function connect(handle, opts, session)
     while not session.cancelled do
         Util.frame()
         Pc.draw(handle)
-        Util.cancelHelp(session)
+        Util.drawHints(session)
         if Util.quit(session, Pc.QUIT) then
             Util.stopSound(countdown)
             return 'cancelled'
@@ -120,6 +121,7 @@ end
 MG.register('hackconnect', {
     minBuild = 0,
     cancelHint = Util.ESCAPE,
+    hintSlots = Pc.hintSlots, -- quit, select, and move on the grid
     play = function(opts, session)
         local handle = Pc.open()
         if not handle then

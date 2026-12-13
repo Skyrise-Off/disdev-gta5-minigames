@@ -6,6 +6,21 @@ a new minigame or option makes a minor release (1.1.0…), a fix a patch release
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-13
+
+### Added
+
+- `hideHud` option on every minigame. When it is on, the game's HUD, the radar and `esx_hud` (if it runs) are hidden while the minigame is on screen. Default: hidden on screen minigames, kept on Drilling, which is played in the world. `false` keeps the HUD on any minigame; `true` hides it on the drill.
+- `lockInventory` option on every minigame, on by default. While the minigame is on screen, `ox_inventory` can't be opened and its hotbar (Tab) and hotkeys 1-5 are off. They are given back as they were. The lock uses local state bag values (`invBusy`, `invHotkeys`), which work with `sv_stateBagStrictMode`. `false` leaves the inventory alone.
+- Key hints on BruteForce, HackConnect and DataCrack (`hints = true`, the default). They show Exit (Escape) and Select, and Move on the HackConnect grid: the keys the game explains in its help text while the hacking computer is on screen. Pass `hints = false` to hide them, as before.
+- Default text `hintExit` ('Exit').
+- The `/minigame` test command shows its result with ox_lib's notification when ox_lib is started, instead of the game's feed (without ox_lib: the F8 console line only; ox_lib stays optional).
+
+### Changed
+
+- Every key hint is drawn by `Util.drawHints` (renamed from `Util.cancelHelp`, internal). A minigame can give its own hints with `hintSlots`.
+- `MG.Config.hideHud` is now the default of the `hideHud` option.
+
 ## [2.2.0] - 2026-12-13
 
 ### Added
@@ -13,7 +28,7 @@ a new minigame or option makes a minor release (1.1.0…), a fix a patch release
 - `Fingerprint` export: the fingerprint clone of The Diamond Casino Heist (default, build 2060+) and, with `style = 'island'`, the fingerprint scanner of The Cayo Perico Heist (build 2189+). Options `prints`, `lives`, `seconds`, `scramble`, `resetChance`, `movies`.
 - `Keypad` export: the door keypad hack of The Diamond Casino Heist (build 2060+). Options `stages`, `lives`, `seconds`, `scramble`, `resetChance`, `movies`.
 - `Voltage` export: the voltage hack of The Cayo Perico Heist (build 2189+). Options `seconds`, `lives` (optional), `movies`.
-- The three are drawn with the game's own textures, sounds and movies, loaded by name; their rules are rewritten from the game's scripts (build 3889). Not tested in game yet.
+- The three are drawn with the game's own textures, sounds and movies, loaded by name; their rules are rewritten from the game's scripts (build 3889). Tested in game on FiveM, game build 3889.
 - A style can have its own difficulty presets (`MG.Config.presets.fingerprint_island`).
 - Tests of the new rules (`lua tests/run.lua`).
 
@@ -54,7 +69,9 @@ a new minigame or option makes a minor release (1.1.0…), a fix a patch release
 - Tests of the game rules (`lua tests/run.lua`).
 - Every minigame tested in game on FiveM, game build 3889.
 
-[Unreleased]: https://github.com/Skyrise-Off/disdev-gta5-minigames/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/Skyrise-Off/disdev-gta5-minigames/compare/v2.3.0...HEAD
+[2.3.0]: https://github.com/Skyrise-Off/disdev-gta5-minigames/compare/v2.2.0...v2.3.0
+[2.2.0]: https://github.com/Skyrise-Off/disdev-gta5-minigames/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/Skyrise-Off/disdev-gta5-minigames/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/Skyrise-Off/disdev-gta5-minigames/compare/v1.0.0...v2.0.0
 [1.0.0]: https://github.com/Skyrise-Off/disdev-gta5-minigames/releases/tag/v1.0.0

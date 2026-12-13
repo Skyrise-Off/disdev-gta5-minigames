@@ -101,6 +101,8 @@ local drilled, result, started = exports['disdev-gta5-minigames']:Drilling({
 exports['disdev-gta5-minigames']:Cancel()
 ```
 
+While a minigame is on screen, the HUD and radar are hidden (`esx_hud` too) and `ox_inventory` is locked: no inventory, no hotbar on Tab, no hotkeys. Both come back at the end. The drill keeps the HUD, because it is played in the world. Change this per call with `hideHud = true / false` and `lockInventory = false`.
+
 Full reference: [docs/api.md](docs/api.md).
 
 ## Repository layout
@@ -111,7 +113,7 @@ disdev-gta5-minigames/        the resource (drop this folder in your resources)
   client/core/                config (presets, texts), helpers, session, hacking computer
   client/games/               one file per minigame
   shared/rules/               game rules without natives (drill, safe, data crack)
-  shared/options.lua          options shared by every minigame (hints, cancelKey, onStart)
+  shared/options.lua          options shared by every minigame (hints, cancelKey, onStart, hideHud, lockInventory)
 docs/                         API, one page per minigame, planned minigames, research
 tests/run.lua                 tests of the rules: lua tests/run.lua
 ```

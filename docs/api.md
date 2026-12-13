@@ -82,7 +82,9 @@ What counts as the first input:
 | `difficulty` | `'easy'`, `'normal'` (default) or `'hard'`: a preset, see each page |
 | any preset value | Overrides the preset: `{ difficulty = 'hard', lives = 4 }` |
 | `texts` | Overrides texts shown on screen: `{ texts = { granted = 'ACCÈS AUTORISÉ' } }` (keys in `client/core/config.lua`) |
-| `hints` | `true` (default): the minigame's own key hints (Drilling, Fingerprint, Keypad and Voltage have some). `'cancel'`: only the cancel key hint, bottom right, on every minigame. `false`: no key hint at all |
+| `hints` | `true` (default): the minigame's own key hints (all but SafeCrack have some; BruteForce, HackConnect and DataCrack since 2.3.0). `'cancel'`: only the cancel key hint, bottom right, on every minigame. `false`: no key hint at all |
+| `hideHud` | 2.3.0. `true`: the game's HUD, the radar and `esx_hud` are hidden while the minigame is on screen; `false`: they stay. Default: hidden, except on Drilling (played in the world). `MG.Config.hideHud = false` keeps them everywhere |
+| `lockInventory` | 2.3.0. `true` (default): `ox_inventory` can't be opened and its hotbar (Tab) and hotkeys 1-5 are off while the minigame is on screen, then given back as they were. `false`: untouched. Written as local state bag values (`invBusy`, `invHotkeys`), allowed with `sv_stateBagStrictMode`. qb-inventory locks on the server only (`Player(src).state.inv_busy`): lock it from your server script if you need it |
 | `cancelKey` | A control index, or a list of them, that also cancels (result `'cancelled'`), for example `73` (X). The minigame's own quit keys keep working. Default: none. The cancel key hint shows the first one |
 | `onStart` | `function(name)` called once on the player's first input that plays, see [Started or closed before starting](#started-or-closed-before-starting) |
 
