@@ -107,15 +107,7 @@ MG.Config = {
         ipFound = 'CONNECTED',
         ipLost = 'CONNECTION LOST',
         locks = 'Locks: %d / %d',
-        hintCancel = 'Cancel',
-        hintSpeed = 'Speed',
-        hintPush = 'Push',
-        hintTurn = 'Turn the dial',
-        hintSelect = 'Select',
-        hintCheck = 'Check',
-        hintMove = 'Move',
-        hintChange = 'Change',
-        hintUnplug = 'Unplug',
-        hintExit = 'Exit',
+        -- The key hint words (hintCancel, hintSelect, hintExit, hintMove...) follow the player's game language:
+        -- shared/hint_texts.lua. A value set here (e.g. hintCancel = 'Abort') replaces them in every language.
     },
 }

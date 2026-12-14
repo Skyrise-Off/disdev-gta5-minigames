@@ -17,7 +17,7 @@ local success, result = exports['disdev-gta5-minigames']:HackConnect({ difficult
 | `seconds` | 60 | Countdown |
 | `speed` | 50 | Scroll speed (`SET_SPEED`) |
 | `texts` | English | Desktop texts, `ipFound`, `ipLost`, `hintCancel` |
-| `hints` | `true` | Key hints bottom right (2.3.0): Exit (Escape, or Cancel with your `cancelKey`), Select, and Move once the grid is open. `'cancel'` = only the cancel key; `false` = none |
+| `hints` | `true` | Key hints bottom right (2.3.0), in the player's game language: Quit (Escape, or Cancel with your `cancelKey`), Select, and Move once the grid is open. `'cancel'` = only the cancel key; `false` = none |
 | `cancelKey` | none | Extra control (or list) that quits, result `cancelled`: `73` = X. Escape and Backspace keep working |
 | `onStart` | none | Called once when the player opens HackConnect.exe on the desktop (see [API: started](../api.md#started-or-closed-before-starting)) |
 

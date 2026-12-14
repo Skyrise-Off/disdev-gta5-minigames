@@ -114,6 +114,7 @@ disdev-gta5-minigames/        the resource (drop this folder in your resources)
   client/games/               one file per minigame
   shared/rules/               game rules without natives (drill, safe, data crack)
   shared/options.lua          options shared by every minigame (hints, cancelKey, onStart, hideHud, lockInventory)
+  shared/hint_texts.lua       key hint words in the 13 languages of GTA V (the player's game language)
 docs/                         API, one page per minigame, planned minigames, research
 tests/run.lua                 tests of the rules: lua tests/run.lua
 ```

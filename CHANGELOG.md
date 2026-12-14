@@ -12,12 +12,15 @@ a new minigame or option makes a minor release (1.1.0…), a fix a patch release
 
 - `hideHud` option on every minigame. When it is on, the game's HUD, the radar and `esx_hud` (if it runs) are hidden while the minigame is on screen. Default: hidden on screen minigames, kept on Drilling, which is played in the world. `false` keeps the HUD on any minigame; `true` hides it on the drill.
 - `lockInventory` option on every minigame, on by default. While the minigame is on screen, `ox_inventory` can't be opened and its hotbar (Tab) and hotkeys 1-5 are off. They are given back as they were. The lock uses local state bag values (`invBusy`, `invHotkeys`), which work with `sv_stateBagStrictMode`. `false` leaves the inventory alone.
-- Key hints on BruteForce, HackConnect and DataCrack (`hints = true`, the default). They show Exit (Escape) and Select, and Move on the HackConnect grid: the keys the game explains in its help text while the hacking computer is on screen. Pass `hints = false` to hide them, as before.
-- Default text `hintExit` ('Exit').
+- Key hints on BruteForce, HackConnect and DataCrack (`hints = true`, the default). They show Quit (Escape) and Select, and Move on the HackConnect grid: the keys the game explains in its help text while the hacking computer is on screen. Pass `hints = false` to hide them, as before.
+- Default text `hintExit` ('Quit').
+- Key hints in the player's game language, on every minigame: the 13 languages of GTA V (`GET_CURRENT_LANGUAGE`), in `shared/hint_texts.lua`. Select and Quit are the game's own words (text labels `HUD_INPUT2` and `IB_QUIT`), the others come from our table for each language, English when the language is unknown. A `hint*` text set in `MG.Config.texts` or in the `texts` option still replaces the word in every language.
+- Tests of the key hint words (`lua tests/run.lua`): every language has every word.
 - The `/minigame` test command shows its result with ox_lib's notification when ox_lib is started, instead of the game's feed (without ox_lib: the F8 console line only; ox_lib stays optional).
 
 ### Changed
 
+- The key hint words left `MG.Config.texts` for `shared/hint_texts.lua` (one table per game language). Setting one in `MG.Config.texts` still works.
 - Every key hint is drawn by `Util.drawHints` (renamed from `Util.cancelHelp`, internal). A minigame can give its own hints with `hintSlots`.
 - `MG.Config.hideHud` is now the default of the `hideHud` option.
 

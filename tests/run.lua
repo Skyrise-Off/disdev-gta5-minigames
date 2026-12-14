@@ -2,7 +2,8 @@
 -- By DisDev - Discord: https://discord.gg/DrSNm7w7tP - https://github.com/Skyrise-Off/disdev-gta5-minigames
 -- MIT License - see LICENSE. Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.
 
--- Tests of the game rules (shared/rules/*.lua) and of the shared options (shared/options.lua), which use no native.
+-- Tests of the game rules (shared/rules/*.lua), the shared options (shared/options.lua) and the key hint words
+-- (shared/hint_texts.lua), which use no native.
 -- Run from the repository root with Lua 5.4:
 --   lua tests/run.lua
 
@@ -11,7 +12,9 @@ for _, file in ipairs({ 'common', 'drill', 'safe', 'pulse', 'print_match', 'prin
     dofile(root .. '/disdev-gta5-minigames/shared/rules/' .. file .. '.lua')
 end
 dofile(root .. '/disdev-gta5-minigames/shared/options.lua')
+dofile(root .. '/disdev-gta5-minigames/shared/hint_texts.lua')
 local Drill, Safe, Pulse, Options = MG.Rules.Drill, MG.Rules.Safe, MG.Rules.Pulse, MG.Options
+local HintTexts = MG.HintTexts
 local Common, Match, Slices = MG.Rules.Common, MG.Rules.PrintMatch, MG.Rules.PrintSlices
 local Keypad, Voltage = MG.Rules.Keypad, MG.Rules.Voltage
 
@@ -557,6 +560,44 @@ end)
 test('voltage: the countdown ends the game', function()
     local s = Voltage.new({ seconds = 10 })
     check(until_(Voltage.step, s, 1000) == 'timeout' and Voltage.remaining(s) == 0)
+end)
+
+-- Key hint words ------------------------------------------------------------------------------------------------
+test('hint texts: every game language has every word, nothing empty', function()
+    check(#HintTexts.ids == 13, 'GET_CURRENT_LANGUAGE has 13 languages')
+    for _, code in ipairs(HintTexts.ids) do
+        local words = HintTexts.languages[code]
+        check(words, 'missing language ' .. code)
+        for key in pairs(HintTexts.languages.en) do
+            check(type(words[key]) == 'string' and words[key] ~= '', code .. ' misses ' .. key)
+        end
+        for key in pairs(words) do
+            check(HintTexts.languages.en[key], code .. ' has an unknown key ' .. key)
+        end
+    end
+end)
+
+test('hint texts: the game language picks the words, unknown = English', function()
+    check(HintTexts.resolve(1).hintCancel == 'Annuler' and HintTexts.resolve(1).hintMove == 'Déplacer')
+    check(HintTexts.resolve(2).hintCancel == 'Abbrechen')
+    check(HintTexts.resolve(0).hintExit == 'Quit')
+    check(HintTexts.resolve(nil).hintCancel == 'Cancel')
+    for _, id in ipairs({ -1, 13, 99, 1.5, 'fr' }) do
+        check(HintTexts.resolve(id).hintCancel == 'Cancel', 'fallback for ' .. tostring(id))
+    end
+end)
+
+test('hint texts: the game own words win where the game has them', function()
+    local asked = {}
+    local t = HintTexts.resolve(1, function(label)
+        asked[label] = true
+        return label == 'HUD_INPUT2' and 'Choisir' or nil
+    end)
+    check(asked.HUD_INPUT2 and asked.IB_QUIT)
+    check(t.hintSelect == 'Choisir' and t.hintExit == 'Quitter' and t.hintCancel == 'Annuler')
+    check(HintTexts.resolve(1, function()
+        return ''
+    end).hintSelect == 'Sélectionner', 'an empty game text is ignored')
 end)
 
 print(('%d passed, %d failed'):format(passed, failed))

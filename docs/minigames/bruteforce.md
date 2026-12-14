@@ -19,7 +19,7 @@ local success, result = exports['disdev-gta5-minigames']:BruteForce({ difficulty
 | `speeds` | - | 8 speeds, one per column (overrides `speed`) |
 | `word` | random | The password: 8 letters A-Z. Any other value picks a random word from `Config.words` |
 | `texts` | English | `labelDisk`, `labelNetwork`, `labelDevice`, `labelConnect`, `labelCrack`, `programComputer`, `programPowerOff`, `granted`, `denied`, `hintCancel` |
-| `hints` | `true` | Key hints bottom right (2.3.0): Exit (Escape, or Cancel with your `cancelKey`) and Select, the keys the game explains in its help text. `'cancel'` = only the cancel key; `false` = none |
+| `hints` | `true` | Key hints bottom right (2.3.0), in the player's game language: Quit (Escape, or Cancel with your `cancelKey`) and Select, the keys the game explains in its help text. `'cancel'` = only the cancel key; `false` = none |
 | `cancelKey` | none | Extra control (or list) that quits, result `cancelled`: `73` = X. Escape and Backspace keep working |
 | `onStart` | none | Called once when the player opens BruteForce.exe on the desktop (see [API: started](../api.md#started-or-closed-before-starting)) |
 

@@ -81,7 +81,7 @@ What counts as the first input:
 |---|---|
 | `difficulty` | `'easy'`, `'normal'` (default) or `'hard'`: a preset, see each page |
 | any preset value | Overrides the preset: `{ difficulty = 'hard', lives = 4 }` |
-| `texts` | Overrides texts shown on screen: `{ texts = { granted = 'ACCÈS AUTORISÉ' } }` (keys in `client/core/config.lua`) |
+| `texts` | Overrides texts shown on screen: `{ texts = { granted = 'ACCÈS AUTORISÉ' } }` (keys in `client/core/config.lua`). The key hint words (`hintCancel`, `hintSelect`, `hintExit`, `hintMove`…) are already in the player's game language (the 13 languages of GTA V, `shared/hint_texts.lua`; Select and Quit are the game's own words): set them only to change the word |
 | `hints` | `true` (default): the minigame's own key hints (all but SafeCrack have some; BruteForce, HackConnect and DataCrack since 2.3.0). `'cancel'`: only the cancel key hint, bottom right, on every minigame. `false`: no key hint at all |
 | `hideHud` | 2.3.0. `true`: the game's HUD, the radar and `esx_hud` are hidden while the minigame is on screen; `false`: they stay. Default: hidden, except on Drilling (played in the world). `MG.Config.hideHud = false` keeps them everywhere |
 | `lockInventory` | 2.3.0. `true` (default): `ox_inventory` can't be opened and its hotbar (Tab) and hotkeys 1-5 are off while the minigame is on screen, then given back as they were. `false`: untouched. Written as local state bag values (`invBusy`, `invHotkeys`), allowed with `sv_stateBagStrictMode`. qb-inventory locks on the server only (`Player(src).state.inv_busy`): lock it from your server script if you need it |

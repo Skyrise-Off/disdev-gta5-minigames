@@ -31,7 +31,7 @@ MG.games = {}
 ---@field hintSlots (fun(session: MGSession, keyboard: boolean): table)? the minigame's key hints (hints = true)
 ---@field hintStage any the stage of the game the key hints depend on (def.hintSlots)
 ---@field hintsDrawn string? input device and stage the key hints were drawn for
----@field texts table texts of the call (MG.Config.texts + opts.texts)
+---@field texts table texts of the call (key hints in the game language, then MG.Config.texts, then opts.texts)
 
 local current = nil ---@type MGSession?
 
@@ -39,6 +39,16 @@ local current = nil ---@type MGSession?
 ---@param def { minBuild: integer, cancelHint: integer?, hintSlots: function?, keepsHud: boolean?, play: fun(opts: table, session: table): string, cleanup: fun()? }
 function MG.register(name, def)
     MG.games[name] = def
+end
+
+---The game's own translation of a text label, nil when the game has none.
+---@param label string
+---@return string?
+local function gameText(label)
+    if DoesTextLabelExist(label) then
+        return GetLabelText(label)
+    end
+    return nil
 end
 
 ---The preset of the difficulty, then every value given by the caller on top. A style with its own presets
@@ -66,7 +76,7 @@ local function settings(name, opts)
     out.cancelKey = nil
     out.hints, out.cancelKeys, out.onStart = shared.hints, shared.cancelKeys, shared.onStart
     out.hideHud, out.lockInventory = shared.hideHud, shared.lockInventory
-    local texts = {}
+    local texts = MG.HintTexts.resolve(GetCurrentLanguage(), gameText)
     for k, v in pairs(MG.Config.texts) do
         texts[k] = v
     end

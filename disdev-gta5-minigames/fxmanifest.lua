@@ -24,6 +24,7 @@ client_scripts {
     'shared/rules/keypad.lua',
     'shared/rules/voltage.lua',
     'shared/options.lua', -- shared options of every minigame, no native (also run by tests/run.lua)
+    'shared/hint_texts.lua', -- key hint words in every game language, no native (also run by tests/run.lua)
     'client/core/config.lua',
     'client/core/util.lua',
     'client/core/hud.lua', -- HUD and ox_inventory put aside while a minigame is on screen
