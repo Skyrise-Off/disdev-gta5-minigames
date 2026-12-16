@@ -130,6 +130,15 @@ Bug reports, pull requests are welcome: read [CONTRIBUTING.md](CONTRIBUTING.md).
 
 If this resource is useful to you, a star helps others find it. You can also support our free work on [Patreon](https://www.patreon.com/disdevoff): it is optional, and the resource stays free for everyone.
 
+## More from DisDev
+
+Free and open source projects from the same team:
+
+- [DisDev IPL](https://github.com/Skyrise-Off/disdev-ipl): every GTA V and GTA Online interior and map state in one free FiveM resource (MIT).
+- [DisDev GTA Docs](https://github.com/Skyrise-Off/disdev-gta-docs): documentation for FiveM developers: GTA V game data and FiveM essentials, in 14 languages (CC0).
+- [DisDev Item Images](https://github.com/Skyrise-Off/disdev-item-images): free item icons for FiveM inventories (CC0).
+- [DisDev ox_target](https://github.com/Skyrise-Off/disdev-ox-target): proximity prompts for ox_target: walk up and press E (MIT).
+
 ## License
 
 [MIT](LICENSE) © 2026 [DisDev](https://discord.gg/DrSNm7w7tP). Keep the licence notice in copies of the code. The game's movies, textures, sounds and animations are not part of this repository and are not covered by the licence: they belong to Rockstar Games and are loaded from each player's own game. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
