@@ -2,23 +2,14 @@
 
 # DisDev GTA5 Minigames
 
-[![Minigames](https://img.shields.io/badge/minigames-8%20%2B%205%20styles-7C3AED?style=for-the-badge)](#minigames)
+**The minigames of GTA V, ready to drop into any FiveM script. One line of Lua, the game's own screens.**
+
+[![Release](https://img.shields.io/github/v/release/Skyrise-Off/disdev-gta5-minigames?style=for-the-badge&color=7C3AED&label=release)](https://github.com/Skyrise-Off/disdev-gta5-minigames/releases/latest)
 [![License](https://img.shields.io/badge/license-MIT-7C3AED?style=for-the-badge)](LICENSE)
-[![Standalone](https://img.shields.io/badge/framework-standalone-7C3AED?style=for-the-badge)](#quick-start)
 [![Discord](https://img.shields.io/badge/Discord-join%20us-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/DrSNm7w7tP)
 [![Patreon](https://img.shields.io/badge/Patreon-support-F96854?style=for-the-badge&logo=patreon&logoColor=white)](https://www.patreon.com/disdevoff)
 
-[![Release](https://img.shields.io/github/v/release/Skyrise-Off/disdev-gta5-minigames?style=flat-square&labelColor=23252f&color=7c3aed)](https://github.com/Skyrise-Off/disdev-gta5-minigames/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Skyrise-Off/disdev-gta5-minigames/total?style=flat-square&labelColor=23252f&color=7c3aed)](https://github.com/Skyrise-Off/disdev-gta5-minigames/releases)
-[![Stars](https://img.shields.io/github/stars/Skyrise-Off/disdev-gta5-minigames?style=flat-square&labelColor=23252f&color=7c3aed)](https://github.com/Skyrise-Off/disdev-gta5-minigames)
-[![Forks](https://img.shields.io/github/forks/Skyrise-Off/disdev-gta5-minigames?style=flat-square&labelColor=23252f&color=7c3aed)](https://github.com/Skyrise-Off/disdev-gta5-minigames/forks)
-[![Last commit](https://img.shields.io/github/last-commit/Skyrise-Off/disdev-gta5-minigames?style=flat-square&labelColor=23252f&color=7c3aed)](https://github.com/Skyrise-Off/disdev-gta5-minigames/commits/main)
-[![Open issues](https://img.shields.io/github/issues/Skyrise-Off/disdev-gta5-minigames?style=flat-square&labelColor=23252f&color=7c3aed)](https://github.com/Skyrise-Off/disdev-gta5-minigames/issues)
-[![Visitors](https://hits.sh/github.com/Skyrise-Off/disdev-gta5-minigames.svg?style=flat-square&label=visitors&labelColor=%2323252f&color=%237c3aed)](https://github.com/Skyrise-Off/disdev-gta5-minigames)
-
-**The minigames of GTA V, ready to drop into any FiveM script. One line of Lua, the game's own screens.**
-
-[Quick start](#quick-start) · [Minigames](#minigames) · [API](docs/api.md) · [Planned](docs/planned.md) · [Research](docs/research.md) · [Discord](https://discord.gg/DrSNm7w7tP)
+[Quick start](#quick-start) · [Minigames](#minigames) · [API](docs/api.md) · [Planned](docs/planned.md) · [Research](docs/research.md)
 
 </div>
 
@@ -33,7 +24,7 @@ The hacking computer, the drill, the safe dial: the screens you know from the st
 - **One call.** `local success = exports['disdev-gta5-minigames']:BruteForce()`: waits and returns, or calls you back.
 - **Difficulty in one word.** `'easy'`, `'normal'`, `'hard'`; `normal` uses the game's own values where they are known. Every value can be overridden.
 - **Standalone.** No framework, no ox_lib, no NUI. ESX, QBCore, Qbox, vRP or your own: it does not care.
-- **0.00 ms at rest.** No thread runs until a minigame is on screen; everything is freed when it ends.
+- **Nothing runs at rest.** No thread until a minigame is on screen; everything is freed when it ends.
 - **Documented from the source.** For each minigame: which missions use it and why, the animations they play, and how the movie is driven, all read from the game's scripts.
 - **MIT.** Use it in free and paid scripts.
 
@@ -121,7 +112,7 @@ tests/run.lua                 tests of the rules: lua tests/run.lua
 
 ## Contributing
 
-Bug reports, pull requests are welcome: read [CONTRIBUTING.md](CONTRIBUTING.md). Each release is listed in the [changelog](CHANGELOG.md). Everyone follows our [code of conduct](CODE_OF_CONDUCT.md).
+Bug reports and pull requests are welcome: read [CONTRIBUTING.md](CONTRIBUTING.md). Each release is listed in the [changelog](CHANGELOG.md). Everyone follows our [code of conduct](CODE_OF_CONDUCT.md). To report a security problem, see [SECURITY.md](SECURITY.md).
 
 ## Help
 

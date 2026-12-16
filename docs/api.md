@@ -117,7 +117,7 @@ end)
 
 ## Performance
 
-Nothing runs while no minigame is on screen (no thread, no loop: 0.00 ms). While one is open, a single per-frame loop draws it and is stopped at the end; movies, textures, animations, effects and sounds are released at the end and when the resource stops.
+Nothing runs while no minigame is on screen (no thread, no loop). While one is open, a single per-frame loop draws it and is stopped at the end; movies, textures, animations, effects and sounds are released at the end and when the resource stops.
 
 ## Test command
 
