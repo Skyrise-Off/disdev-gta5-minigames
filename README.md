@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src=".github/assets/cover.webp" alt="DisDev GTA5 Minigames: the minigames of GTA V for FiveM" width="100%">
+
 # DisDev GTA5 Minigames
 
 **The minigames of GTA V, ready to drop into any FiveM script. One line of Lua, the game's own screens.**
@@ -30,7 +32,7 @@ The hacking computer, the drill, the safe dial: the screens you know from the st
 
 ## Quick start
 
-1. Download the [latest release](https://github.com/Skyrise-Off/disdev-gta5-minigames/releases/latest) and put the `disdev-gta5-minigames` folder in your `resources`.
+1. Download the [latest release](https://github.com/Skyrise-Off/disdev-gta5-minigames/releases/latest) (**Source code (zip)**), open it and copy the `disdev-gta5-minigames` folder found inside (the resource itself, not the whole archive) into your `resources`.
 2. Add `ensure disdev-gta5-minigames` to your `server.cfg`.
 3. Call it from any client script:
 
