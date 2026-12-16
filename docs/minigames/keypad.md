@@ -1,6 +1,6 @@
 # Keypad (casino door hack)
 
-> Status: **implemented, not tested in game yet**. Every value comes from the game's script (build 3889); the code is ours.
+> Status: **tested in game** (build 3889). Every value comes from the game's script (build 3889); the code is ours.
 
 The door keypad hack of The Diamond Casino Heist (« order unlock » in the game's files), drawn sprite by sprite on the hacking device with the game's own textures, sounds and movies. A grid of 6 columns × 5 rows: the pattern flashes, then enter it column by column, one dot per column. Each pattern found lights one digit of the door code. A wrong dot costs a life; the scrambler draws a new pattern for the columns not entered yet and shows it again.
 

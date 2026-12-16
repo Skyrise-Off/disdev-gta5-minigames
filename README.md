@@ -65,12 +65,12 @@ Want to try them first? Add `setr disdev_gta5_minigames_demo true` to `server.cf
 | [Drilling: Fleeca](docs/minigames/drilling.md) | `Drilling` `style = 'fleeca'` | The Fleeca Job | Tested in game |
 | [Drilling: vault, laser](docs/minigames/drilling.md) | `Drilling` `style = 'vault'` / `'laser'` | The Diamond Casino Heist (build 2060+) | Tested in game |
 | [Safe cracking](docs/minigames/safe-crack.md) | `SafeCrack` | Biker work, casino heist, Tuners robberies | Tested in game |
-| [Fingerprint: casino](docs/minigames/fingerprint.md) | `Fingerprint` | The Diamond Casino Heist (build 2060+) | Not tested in game yet |
-| [Fingerprint: island](docs/minigames/fingerprint.md) | `Fingerprint` `style = 'island'` | The Cayo Perico Heist (build 2189+) | Not tested in game yet |
-| [Keypad](docs/minigames/keypad.md) | `Keypad` | The Diamond Casino Heist (build 2060+) | Not tested in game yet |
-| [Voltage](docs/minigames/voltage.md) | `Voltage` | The Cayo Perico Heist (build 2189+) | Not tested in game yet |
+| [Fingerprint: casino](docs/minigames/fingerprint.md) | `Fingerprint` | The Diamond Casino Heist (build 2060+) | Tested in game |
+| [Fingerprint: island](docs/minigames/fingerprint.md) | `Fingerprint` `style = 'island'` | The Cayo Perico Heist (build 2189+) | Tested in game |
+| [Keypad](docs/minigames/keypad.md) | `Keypad` | The Diamond Casino Heist (build 2060+) | Tested in game |
+| [Voltage](docs/minigames/voltage.md) | `Voltage` | The Cayo Perico Heist (build 2189+) | Tested in game |
 
-**Tested in game**: played on FiveM with game build 3889. **Not tested in game yet**: written from the game's scripts (build 3889), tests of the rules pass, not yet played in game. [Tell us](https://github.com/Skyrise-Off/disdev-gta5-minigames/issues/new/choose) if one misbehaves on another build.
+**Tested in game**: played on FiveM with game build 3889. [Tell us](https://github.com/Skyrise-Off/disdev-gta5-minigames/issues/new/choose) if one misbehaves on another build.
 
 **Planned** (sprite-based screens that need their full logic rewritten): circuit snake, hotwire, and the two 2024 hacks. What we already know about each is in [docs/planned.md](docs/planned.md), along with the moments GTA V plays as animations only (thermite, keycard, lockpick): there is no lockpicking screen in the game.
 

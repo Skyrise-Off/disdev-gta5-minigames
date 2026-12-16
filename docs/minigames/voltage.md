@@ -1,6 +1,6 @@
 # Voltage (Cayo Perico)
 
-> Status: **implemented, not tested in game yet**. Every value comes from the game's script (build 3889); the code is ours.
+> Status: **tested in game** (build 3889). Every value comes from the game's script (build 3889); the code is ours.
 
 The voltage hack of The Cayo Perico Heist, drawn sprite by sprite with the game's own textures, sounds and movies. Three numbers on the left (1-9), three multipliers on the right (×1, ×2, ×10). Wire each number to one multiplier so that the sum reaches the target voltage. The total updates while a wire is being placed; the last wire can be unplugged. A wrong total draws a new puzzle.
 

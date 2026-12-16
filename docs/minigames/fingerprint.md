@@ -1,6 +1,6 @@
 # Fingerprint (casino clone, Cayo Perico scanner)
 
-> Status: **implemented, not tested in game yet**. Every value comes from the game's scripts (build 3889); the code is ours.
+> Status: **tested in game** (build 3889). Every value comes from the game's scripts (build 3889); the code is ours.
 
 The two fingerprint hacks of GTA Online, drawn sprite by sprite with the game's own textures, sounds and movies.
 
